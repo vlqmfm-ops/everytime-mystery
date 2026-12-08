@@ -423,6 +423,137 @@ window.GAME_DATA.days.push({
           ]
         }
       ]
+    },
+    {
+      "page": 3,
+      "posts": [
+        {
+          "id": "d4-p3-01",
+          "title": "4일차 3페이지 게시글 1 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 01:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-01-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 01:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-02",
+          "title": "4일차 3페이지 게시글 2 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 02:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-02-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 02:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-03",
+          "title": "4일차 3페이지 게시글 3 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 03:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-03-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 03:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-04",
+          "title": "4일차 3페이지 게시글 4 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 04:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-04-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 04:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-05",
+          "title": "4일차 3페이지 게시글 5 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 05:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-05-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 05:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-06",
+          "title": "4일차 3페이지 게시글 6 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 06:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-06-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 06:10",
+              "likes": 0
+            }
+          ]
+        },
+        {
+          "id": "d4-p3-07",
+          "title": "4일차 3페이지 게시글 7 제목 더미",
+          "content": "3페이지 본문 더미 텍스트입니다.",
+          "authorId": null,
+          "timestamp": "04/11 07:00",
+          "likes": 0,
+          "comments": [
+            {
+              "id": "d4-p3-07-c1",
+              "authorId": null,
+              "author": "익명1",
+              "content": "댓글 더미",
+              "timestamp": "04/11 07:10",
+              "likes": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 });
