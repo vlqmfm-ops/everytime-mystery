@@ -108,6 +108,7 @@
   .comment-top .spacer { flex: 1; }
   .comment-body { margin-top: 4px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
   .comment-meta { margin-top: 6px; font-size: 11px; color: var(--sub); display: flex; gap: 8px; }
+  .comment.deleted .comment-body { color: var(--sub); font-style: italic; margin-top: 0; }
   .empty { padding: 30px; text-align: center; color: var(--sub); font-size: 13px; }
 
   /* ===== 하단 요약 바 ===== */
@@ -242,7 +243,7 @@
     getAllPosts(d).forEach(p => {
       if (!p.authorId) out.push({ id: p.id, kind: 'post', post: p, text: p.title, hiddenId: p.anonId || null });
       p.comments.forEach(c => {
-        if (!c.authorId) out.push({ id: c.id, kind: 'comment', post: p, comment: c, text: c.content, hiddenId: c.anonId || null });
+        if (!c.authorId && !c.deleted) out.push({ id: c.id, kind: 'comment', post: p, comment: c, text: c.content, hiddenId: c.anonId || null });
       });
     });
     return out;
@@ -289,7 +290,7 @@
     const out = [];
     getAllPosts(d).forEach(p => {
       if (p.authorId === accId) out.push({ kind: 'post', post: p, ts: p.timestamp });
-      p.comments.forEach(c => { if (c.authorId === accId) out.push({ kind: 'comment', post: p, comment: c, ts: c.timestamp }); });
+      p.comments.forEach(c => { if (c.authorId === accId && !c.deleted) out.push({ kind: 'comment', post: p, comment: c, ts: c.timestamp }); });
     });
     return out;
   }
@@ -435,6 +436,12 @@
     const p = getPost(state.postId);
     if (!p) return '<div class="empty">게시글을 찾을 수 없습니다.</div>';
     const comments = p.comments.length ? p.comments.map(c => {
+      // 삭제된 댓글: 작성자·내용·표시 버튼 없이 자리만 남김 (data의 content는 작성용으로 보관)
+      if (c.deleted) return `
+        <div class="comment deleted">
+          <div class="comment-body">삭제된 댓글입니다.</div>
+          <div class="comment-meta"><span>${esc(c.timestamp)}</span></div>
+        </div>`;
       const isOp = p.authorId && c.authorId === p.authorId;
       return `
         <div class="comment">

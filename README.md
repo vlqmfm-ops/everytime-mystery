@@ -91,6 +91,7 @@ window.GAME_DATA.days.push({
             { id: "d1-p1-01-c2", authorId: null, author: "익명1", content: "익명 댓글", timestamp: "12/01 10:31", likes: 0 },
             { id: "d1-p1-01-c3", authorId: null, anonId: "anonB", author: "익명2", content: "익명 B가 쓴 댓글 (화면엔 익명2)", timestamp: "12/01 10:32", likes: 0 }
             // 댓글 authorId가 게시글 authorId와 같으면 '글쓴이' 배지가 붙습니다
+            // deleted: true 를 넣으면 '삭제된 댓글입니다.'로만 표시됩니다 (판단·채점 대상에서 제외)
           ]
         }
       ]
