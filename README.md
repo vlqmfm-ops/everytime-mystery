@@ -15,11 +15,17 @@ index.html              게임 엔진 + UI (스토리 작업 시 수정 불필�
 data/
   config.js             게시판 이름, 총 일수, 엔딩 설정
   accounts.js           닉네임 계정 목록
-  day1.js ~ day5.js     일차별 게시글·댓글·정답·해설  ← 여기만 채우면 됩니다
+  day1.js ~ day5.js     일차별 게시글·댓글·정답·해설  ← 여기만 채우면 됩니다 (Day 1 작성 완료, Day 2~5 더미)
 docs/setting/
   설정_원본.txt          세계관 설정 원문
   world.md              세계관 설정 정리본
+  accounts.md           등장 계정 인물 설정·말버릇·정답 계획
 docs/reference/         게시판 톤·구성 참고용 예시 이미지
+docs/templates/
+  post-template.md      게시글 작성 템플릿 (기획표·게시글 카드·체크리스트)
+  day-template.js       빈 dayN.js 골격
+docs/plan/
+  day1.md               Day 1 기획표 (템플릿 작성 예시)
 prototype/
   everytime_mystery_prototype.html   최초 시안 (게시글 단위 지목, 데이터 내장 단일 파일)
 docs/                   스크린샷

@@ -6,6 +6,8 @@
 - 세계관: `docs/setting/world.md` (원문: `docs/setting/설정_원본.txt`, 충돌 시 원문 우선)
 - 데이터 형식·채점 규칙: `README.md`
 - 게시판 톤·구성 참고 예시: `docs/reference/` (예시 이미지와 설명)
+- 게시글 작성 템플릿: `docs/templates/post-template.md` — 새 일차는 기획표(`docs/plan/dayN.md`) → `data/dayN.js` 순서로 작성
+- 등장 계정 설정·말버릇·탈취 계획: `docs/setting/accounts.md` — 계정의 말버릇은 일차가 바뀌어도 일관되게 유지
 
 ## 게시글 작성 시 지킬 설정
 - 괴물은 사건 이전의 과거 글로 언어를 학습하고, 날이 갈수록 지능이 오른다. → Day가 진행될수록 괴물 글이 더 자연스러워져야 한다.
