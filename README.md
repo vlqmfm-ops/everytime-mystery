@@ -14,9 +14,13 @@ index.html              게임 엔진 + UI (스토리 작업 시 수정 불필�
 data/
   config.js             게시판 이름, 총 일수, 엔딩 설정
   day1.js ~ day5.js     일차별 게시글·댓글·정답·해설  ← 여기만 채우면 됩니다
+docs/setting/
+  설정_원본.txt          세계관 설정 원문
+  world.md              세계관 설정 정리본
 prototype/
   everytime_mystery_prototype.html   최초 시안 (데이터 내장 단일 파일)
 docs/                   스크린샷
+CLAUDE.md               Claude 작업용 안내 (설정 요약)
 ```
 
 ## 게시글 데이터 스키마 (`data/dayN.js`)
