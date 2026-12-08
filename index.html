@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>에타 괴담 추리 게임 - 프로토타입</title>
+<style>
+  :root {
+    --red: #c62917;
+    --red-soft: #fbeceb;
+    --cyan: #0ca5b0;
+    --cyan-soft: #e6f6f7;
+    --human: #1a8f4e;
+    --human-soft: #e4f5ea;
+    --text: #222;
+    --sub: #8c8c8c;
+    --line: #ececec;
+    --bg: #f2f2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: #d9d9d9; color: var(--text); display: flex; justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  /* ===== 모바일 프레임 ===== */
+  #app {
+    width: 100%; max-width: 420px; height: 100vh; height: 100dvh; background: #fff;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    box-shadow: 0 0 24px rgba(0,0,0,.12);
+  }
+
+  /* ===== 헤더 ===== */
+  .header {
+    flex: none; height: 56px; padding: 0 12px; display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--line); background: #fff; z-index: 5;
+  }
+  .header .back { width: 32px; height: 32px; display: grid; place-items: center; font-size: 22px; }
+  .header .titles { flex: 1; min-width: 0; }
+  .header .board { font-size: 17px; font-weight: 700; }
+  .header .school { font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day-badge {
+    font-size: 12px; font-weight: 700; color: var(--red); background: var(--red-soft);
+    padding: 4px 8px; border-radius: 10px; white-space: nowrap;
+  }
+  .end-btn {
+    font-size: 12px; font-weight: 700; color: #fff; background: var(--red);
+    padding: 7px 10px; border-radius: 8px; white-space: nowrap;
+  }
+  .end-btn:active { opacity: .8; }
+
+  /* ===== 스크롤 영역 ===== */
+  .scroll { flex: 1; overflow-y: auto; background: #fff; }
+
+  .intro {
+    margin: 12px; padding: 12px 14px; background: #fafafa; border: 1px solid var(--line);
+    border-radius: 10px; font-size: 13px; color: #555; line-height: 1.5;
+  }
+  .intro b { color: var(--red); }
+
+  /* ===== 게시글 목록 ===== */
+  .post-item { padding: 14px 16px 12px; border-bottom: 1px solid var(--line); cursor: pointer; position: relative; }
+  .post-item:active { background: #fafafa; }
+  .post-item.marked-human { box-shadow: inset 3px 0 0 var(--human); }
+  .post-item.marked-monster { box-shadow: inset 3px 0 0 var(--red); }
+  .post-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; padding-right: 4px; }
+  .post-preview {
+    font-size: 13px; color: #555; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .post-meta { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); }
+  .post-meta .spacer { flex: 1; }
+  .cnt-like { color: var(--red); }
+  .cnt-com { color: var(--cyan); }
+
+  /* 마킹 토글 */
+  .mark-group { display: inline-flex; gap: 4px; }
+  .mark-btn {
+    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 12px;
+    border: 1px solid #ddd; color: #999; background: #fff; transition: .12s;
+  }
+  .mark-btn.human.on { background: var(--human); border-color: var(--human); color: #fff; }
+  .mark-btn.monster.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .mark-group.large { display: flex; gap: 8px; margin-top: 14px; }
+  .mark-group.large .mark-btn { flex: 1; font-size: 13px; padding: 10px; border-radius: 10px; }
+
+  /* ===== 페이지네이션 ===== */
+  .pagination { display: flex; justify-content: center; gap: 6px; padding: 16px 0 20px; }
+  .page-btn {
+    min-width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line);
+    font-size: 14px; font-weight: 600; color: #666; background: #fff;
+  }
+  .page-btn.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .page-btn:disabled { opacity: .35; cursor: default; }
+
+  /* ===== 상세 ===== */
+  .detail { padding: 16px; border-bottom: 8px solid var(--bg); }
+  .author-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .avatar { width: 38px; height: 38px; border-radius: 8px; background: #e3e3e3; display: grid; place-items: center; font-size: 18px; color: #fff; }
+  .author-name { font-size: 14px; font-weight: 700; }
+  .author-time { font-size: 12px; color: var(--sub); }
+  .detail-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .detail-content { font-size: 14px; line-height: 1.65; white-space: pre-wrap; word-break: break-word; }
+  .detail-counts { margin-top: 14px; display: flex; gap: 10px; font-size: 13px; }
+
+  .comments-head { padding: 12px 16px; font-size: 13px; font-weight: 700; color: #555; border-bottom: 1px solid var(--line); }
+  .comment { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .comment-author { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .comment-author.op { color: var(--cyan); }
+  .comment-body { margin-top: 4px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .comment-meta { margin-top: 6px; font-size: 11px; color: var(--sub); display: flex; gap: 8px; }
+  .empty { padding: 30px; text-align: center; color: var(--sub); font-size: 13px; }
+
+  /* ===== 하단 요약 바 ===== */
+  .summary-bar { flex: none; border-top: 1px solid var(--line); background: #fff; z-index: 6; }
+  .summary-toggle { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 16px; font-size: 13px; }
+  .summary-toggle .pill { font-weight: 700; padding: 3px 9px; border-radius: 10px; }
+  .pill.h { color: var(--human); background: var(--human-soft); }
+  .pill.m { color: var(--red); background: var(--red-soft); }
+  .summary-toggle .arrow { margin-left: auto; color: var(--sub); transition: transform .2s; }
+  .summary-bar.open .arrow { transform: rotate(180deg); }
+  .summary-list { max-height: 0; overflow-y: auto; transition: max-height .25s ease; }
+  .summary-bar.open .summary-list { max-height: 40vh; }
+  .summary-section { padding: 0 16px 10px; }
+  .summary-section h4 { font-size: 12px; color: var(--sub); margin: 4px 0 6px; }
+  .summary-row { display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 13px; border-top: 1px dashed var(--line); }
+  .summary-row .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .summary-row .pg { font-size: 11px; color: var(--sub); }
+  .summary-row .x { color: var(--sub); font-size: 15px; padding: 0 4px; }
+
+  /* ===== 모달 ===== */
+  .overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 50;
+    display: flex; align-items: flex-end; animation: fade .15s;
+  }
+  .overlay.center { align-items: center; padding: 20px; }
+  @keyframes fade { from { opacity: 0 } }
+  .modal {
+    width: 100%; max-height: 88%; background: #fff; border-radius: 16px 16px 0 0;
+    display: flex; flex-direction: column; animation: up .2s ease;
+  }
+  .overlay.center .modal { border-radius: 14px; max-height: 80%; }
+  @keyframes up { from { transform: translateY(30px); opacity: .5 } }
+  .modal-head { padding: 18px 18px 12px; border-bottom: 1px solid var(--line); }
+  .modal-head h2 { font-size: 18px; }
+  .modal-head p { font-size: 13px; color: #666; margin-top: 6px; line-height: 1.5; white-space: pre-wrap; }
+  .modal-body { flex: 1; overflow-y: auto; padding: 8px 18px; }
+  .modal-foot { padding: 12px 18px 18px; display: flex; gap: 8px; border-top: 1px solid var(--line); }
+  .btn { flex: 1; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 700; }
+  .btn.primary { background: var(--red); color: #fff; }
+  .btn.ghost { background: #f1f1f1; color: #555; }
+
+  .score { display: flex; gap: 8px; margin-top: 12px; }
+  .score div { flex: 1; text-align: center; background: #fafafa; border-radius: 10px; padding: 10px 4px; }
+  .score b { display: block; font-size: 20px; }
+  .score span { font-size: 11px; color: var(--sub); }
+
+  .res-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .res-top { display: flex; align-items: center; gap: 8px; }
+  .res-icon { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; flex: none; }
+  .res-icon.ok { background: var(--human); }
+  .res-icon.ng { background: var(--red); }
+  .res-icon.na { background: #bbb; }
+  .res-title { flex: 1; font-size: 14px; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .res-tags { margin: 6px 0 0 30px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 2px 7px; border-radius: 8px; background: #f1f1f1; color: #666; }
+  .tag.h { background: var(--human-soft); color: var(--human); }
+  .tag.m { background: var(--red-soft); color: var(--red); }
+  .res-exp { margin: 8px 0 0 30px; font-size: 13px; color: #555; line-height: 1.5; white-space: pre-wrap; background: #fafafa; padding: 8px 10px; border-radius: 8px; }
+  .filter-row { display: flex; gap: 6px; padding: 10px 0 2px; }
+  .filter-row button { font-size: 12px; padding: 5px 10px; border-radius: 12px; background: #f1f1f1; color: #666; }
+  .filter-row button.on { background: #333; color: #fff; }
+
+  .history-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- =====================================================================
+     [1] 게임 데이터 — data/ 폴더의 파일을 수정하세요.
+         Day를 추가하면 아래에 <script> 한 줄을 추가하면 됩니다.
+     ===================================================================== -->
+<script src="data/config.js"></script>
+<script src="data/day1.js"></script>
+<script src="data/day2.js"></script>
+<script src="data/day3.js"></script>
+<script src="data/day4.js"></script>
+<script src="data/day5.js"></script>
+<script>
+  // day 순서 보장
+  GAME_DATA.days.sort((a, b) => a.day - b.day);
+</script>
+
+<!-- =====================================================================
+     [2] 게임 엔진 / UI — 스토리 작업 시에는 수정할 필요 없음
+     ===================================================================== -->
+<script>
+(() => {
+  const CFG = GAME_DATA.config;
+  const TOTAL_DAYS = CFG.totalDays || GAME_DATA.days.length;
+
+  // ---------- 상태 ----------
+  const state = {
+    day: 1,
+    page: 1,
+    view: 'list',          // 'list' | 'detail'
+    postId: null,
+    marks: {},             // { [postId]: 'human' | 'monster' }  (현재 일차)
+    summaryOpen: false,
+    modal: null,           // null | 'result' | 'final'
+    resultFilter: 'all',
+    history: [],           // [{ day, correct, total, wrongPicks, missed }]
+    listScroll: 0,
+  };
+
+  // ---------- 데이터 헬퍼 ----------
+  const getDay = (d = state.day) => GAME_DATA.days.find(x => x.day === d);
+  const getPages = () => getDay().pages;
+  const getPagePosts = (p = state.page) => (getPages().find(x => x.page === p) || { posts: [] }).posts;
+  const getAllPosts = () => getPages().flatMap(pg => pg.posts.map(post => ({ ...post, _page: pg.page })));
+  const getPost = id => getAllPosts().find(p => p.id === id);
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const app = document.getElementById('app');
+
+  // ---------- 마킹 ----------
+  function toggleMark(id, type) {
+    state.marks[id] = state.marks[id] === type ? undefined : type;
+    if (!state.marks[id]) delete state.marks[id];
+    render();
+  }
+
+  // ---------- 채점 ----------
+  // 각 게시글을 판정: 정답(인간을 지목 / 괴물을 지목하지 않음), 오답(괴물을 인간으로 지목), 놓침(인간을 지목 못함)
+  function grade() {
+    const posts = getAllPosts();
+    const rows = posts.map(p => {
+      const mark = state.marks[p.id];
+      let status;
+      if (p.isHuman) status = mark === 'human' ? 'correct' : 'missed';
+      else status = mark === 'human' ? 'wrong' : 'correct';
+      return { post: p, mark, status };
+    });
+    const humans = posts.filter(p => p.isHuman).length;
+    const found = rows.filter(r => r.post.isHuman && r.status === 'correct').length;
+    const wrongPicks = rows.filter(r => r.status === 'wrong').length;
+    const missed = rows.filter(r => r.status === 'missed').length;
+    const correct = rows.filter(r => r.status === 'correct').length;
+    return { rows, humans, found, wrongPicks, missed, correct, total: posts.length };
+  }
+
+  // ---------- 렌더 ----------
+  function render() {
+    const day = getDay();
+    app.innerHTML = `
+      ${renderHeader()}
+      <div class="scroll" id="scroll">
+        ${state.view === 'list' ? renderList(day) : renderDetail()}
+      </div>
+      ${renderSummary()}
+      ${state.modal === 'result' ? renderResult() : ''}
+      ${state.modal === 'final' ? renderFinal() : ''}
+    `;
+    bind();
+  }
+
+  function renderHeader() {
+    const isDetail = state.view === 'detail';
+    return `
+      <header class="header">
+        ${isDetail ? `<button class="back" data-act="back" aria-label="뒤로가기">‹</button>` : ''}
+        <div class="titles">
+          <div class="board">${esc(CFG.boardName)}</div>
+          <div class="school">${esc(CFG.schoolName)}</div>
+        </div>
+        <span class="day-badge">Day ${state.day} / ${TOTAL_DAYS}</span>
+        <button class="end-btn" data-act="end">일과 마감</button>
+      </header>`;
+  }
+
+  function markButtons(id, large = false) {
+    const m = state.marks[id];
+    return `
+      <div class="mark-group ${large ? 'large' : ''}">
+        <button class="mark-btn human ${m === 'human' ? 'on' : ''}" data-mark="human" data-id="${id}">${large ? '🙋 생존자(인간)로 지목' : '인간'}</button>
+        <button class="mark-btn monster ${m === 'monster' ? 'on' : ''}" data-mark="monster" data-id="${id}">${large ? '👁 괴물로 의심' : '의심'}</button>
+      </div>`;
+  }
+
+  function renderList(day) {
+    const posts = getPagePosts();
+    const pageCount = getPages().length;
+    const items = posts.map(p => {
+      const m = state.marks[p.id];
+      return `
+        <article class="post-item ${m ? 'marked-' + m : ''}" data-open="${p.id}">
+          <div class="post-title">${esc(p.title)}</div>
+          <div class="post-preview">${esc(p.content)}</div>
+          <div class="post-meta">
+            <span>${esc(p.timestamp)}</span>
+            <span>${esc(p.author)}</span>
+            <span class="cnt-like">👍 ${p.likes}</span>
+            <span class="cnt-com">💬 ${p.comments.length}</span>
+            <span class="spacer"></span>
+            ${markButtons(p.id)}
+          </div>
+        </article>`;
+    }).join('');
+
+    const pager = `
+      <nav class="pagination">
+        <button class="page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''}>‹</button>
+        ${Array.from({ length: pageCount }, (_, i) => i + 1).map(n =>
+          `<button class="page-btn ${n === state.page ? 'on' : ''}" data-page="${n}">${n}</button>`).join('')}
+        <button class="page-btn" data-page="${state.page + 1}" ${state.page >= pageCount ? 'disabled' : ''}>›</button>
+      </nav>`;
+
+    return `
+      ${state.page === 1 && day.intro ? `<div class="intro"><b>${esc(day.dayTitle || 'Day ' + day.day)}</b><br>${esc(day.intro)}</div>` : ''}
+      ${items || '<div class="empty">게시글이 없습니다.</div>'}
+      ${pager}`;
+  }
+
+  function renderDetail() {
+    const p = getPost(state.postId);
+    if (!p) return '<div class="empty">게시글을 찾을 수 없습니다.</div>';
+    const comments = p.comments.length
+      ? p.comments.map(c => {
+          const isOp = c.author.includes('글쓴이');
+          return `
+            <div class="comment">
+              <div class="comment-author ${isOp ? 'op' : ''}">${esc(c.author)}</div>
+              <div class="comment-body">${esc(c.content)}</div>
+              <div class="comment-meta"><span>${esc(c.timestamp)}</span>${c.likes ? `<span class="cnt-like">👍 ${c.likes}</span>` : ''}</div>
+            </div>`;
+        }).join('')
+      : '<div class="empty">아직 댓글이 없습니다.</div>';
+
+    return `
+      <section class="detail">
+        <div class="author-row">
+          <div class="avatar">👤</div>
+          <div>
+            <div class="author-name">${esc(p.author)}</div>
+            <div class="author-time">${esc(p.timestamp)}</div>
+          </div>
+        </div>
+        <h1 class="detail-title">${esc(p.title)}</h1>
+        <div class="detail-content">${esc(p.content)}</div>
+        <div class="detail-counts">
+          <span class="cnt-like">👍 ${p.likes}</span>
+          <span class="cnt-com">💬 ${p.comments.length}</span>
+        </div>
+        ${markButtons(p.id, true)}
+      </section>
+      <div class="comments-head">댓글 ${p.comments.length}</div>
+      ${comments}`;
+  }
+
+  function renderSummary() {
+    const all = getAllPosts();
+    const humans = all.filter(p => state.marks[p.id] === 'human');
+    const monsters = all.filter(p => state.marks[p.id] === 'monster');
+    const row = p => `
+      <div class="summary-row">
+        <span class="t" data-open="${p.id}">${esc(p.title)}</span>
+        <span class="pg">${p._page}p</span>
+        <button class="x" data-mark="${state.marks[p.id]}" data-id="${p.id}" aria-label="해제">×</button>
+      </div>`;
+    return `
+      <div class="summary-bar ${state.summaryOpen ? 'open' : ''}">
+        <button class="summary-toggle" data-act="summary">
+          <span>오늘의 판단</span>
+          <span class="pill h">생존자 ${humans.length}</span>
+          <span class="pill m">의심 ${monsters.length}</span>
+          <span class="arrow">▲</span>
+        </button>
+        <div class="summary-list">
+          <div class="summary-section">
+            <h4>🙋 생존자로 지목 (채점 대상)</h4>
+            ${humans.length ? humans.map(row).join('') : '<div class="empty" style="padding:10px">아직 지목한 글이 없습니다.</div>'}
+          </div>
+          <div class="summary-section">
+            <h4>👁 괴물 의심 메모 (채점에 영향 없음)</h4>
+            ${monsters.length ? monsters.map(row).join('') : '<div class="empty" style="padding:10px">없음</div>'}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderResult() {
+    const day = getDay();
+    const g = grade();
+    const label = { correct: '정답', wrong: '오답', missed: '놓침' };
+    const icon = { correct: ['ok', '✓'], wrong: ['ng', '✕'], missed: ['na', '!'] };
+    const filtered = g.rows.filter(r => state.resultFilter === 'all' || r.status === state.resultFilter);
+    const isLast = state.day >= TOTAL_DAYS;
+    return `
+      <div class="overlay">
+        <div class="modal">
+          <div class="modal-head">
+            <h2>Day ${state.day} 결과</h2>
+            <p>${esc(day.dayExplanation || '')}</p>
+            <div class="score">
+              <div><b style="color:var(--human)">${g.found}/${g.humans}</b><span>찾은 생존자</span></div>
+              <div><b style="color:var(--red)">${g.wrongPicks}</b><span>괴물 오지목</span></div>
+              <div><b>${g.correct}/${g.total}</b><span>전체 정답</span></div>
+            </div>
+            <div class="filter-row">
+              ${['all', 'correct', 'wrong', 'missed'].map(f =>
+                `<button class="${state.resultFilter === f ? 'on' : ''}" data-filter="${f}">${f === 'all' ? '전체' : label[f]}</button>`).join('')}
+            </div>
+          </div>
+          <div class="modal-body">
+            ${filtered.length ? filtered.map(r => `
+              <div class="res-item">
+                <div class="res-top">
+                  <span class="res-icon ${icon[r.status][0]}">${icon[r.status][1]}</span>
+                  <span class="res-title">${esc(r.post.title)}</span>
+                </div>
+                <div class="res-tags">
+                  <span class="tag ${r.post.isHuman ? 'h' : 'm'}">정답: ${r.post.isHuman ? '인간' : '괴물'}</span>
+                  <span class="tag ${r.mark === 'human' ? 'h' : r.mark === 'monster' ? 'm' : ''}">내 판단: ${r.mark === 'human' ? '인간 지목' : r.mark === 'monster' ? '의심' : '표시 없음'}</span>
+                  <span class="tag">${r.post._page}페이지</span>
+                </div>
+                ${r.post.explanation ? `<div class="res-exp">${esc(r.post.explanation)}</div>` : ''}
+              </div>`).join('') : '<div class="empty">해당 항목이 없습니다.</div>'}
+          </div>
+          <div class="modal-foot">
+            <button class="btn ghost" data-act="close-modal">게시판 다시 보기</button>
+            <button class="btn primary" data-act="next">${isLast ? '최종 결과 보기' : `Day ${state.day + 1}로 이동`}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderFinal() {
+    const sum = state.history.reduce((a, h) => ({ c: a.c + h.correct, t: a.t + h.total }), { c: 0, t: 0 });
+    const rate = sum.t ? sum.c / sum.t : 0;
+    const ending = (CFG.endings || []).slice().sort((a, b) => b.minRate - a.minRate).find(e => rate >= e.minRate);
+    return `
+      <div class="overlay center">
+        <div class="modal">
+          <div class="modal-head">
+            <h2>${esc(ending ? ending.title : '게임 종료')}</h2>
+            <p>${esc(ending ? ending.text : CFG.endingText)}</p>
+            <div class="score">
+              <div><b>${Math.round(rate * 100)}%</b><span>최종 정답률</span></div>
+              <div><b>${sum.c}/${sum.t}</b><span>누적 정답</span></div>
+            </div>
+          </div>
+          <div class="modal-body">
+            ${state.history.map(h => `
+              <div class="history-row">
+                <span>Day ${h.day}</span>
+                <span>생존자 ${h.found}/${h.humans} · 오지목 ${h.wrongPicks} · 정답 ${h.correct}/${h.total}</span>
+              </div>`).join('')}
+          </div>
+          <div class="modal-foot">
+            <button class="btn primary" data-act="restart">처음부터 다시</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // ---------- 이벤트 ----------
+  function bind() {
+    const scroll = document.getElementById('scroll');
+    if (state.view === 'list' && scroll) scroll.scrollTop = state.listScroll;
+
+    app.querySelectorAll('[data-mark]').forEach(b => b.addEventListener('click', e => {
+      e.stopPropagation();
+      if (state.view === 'list' && scroll) state.listScroll = scroll.scrollTop;
+      toggleMark(b.dataset.id, b.dataset.mark);
+    }));
+
+    app.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => {
+      if (state.view === 'list' && scroll) state.listScroll = scroll.scrollTop;
+      const p = getPost(el.dataset.open);
+      if (p) state.page = p._page;
+      state.view = 'detail'; state.postId = el.dataset.open; state.summaryOpen = false;
+      render(); document.getElementById('scroll').scrollTop = 0;
+    }));
+
+    app.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => {
+      const n = Number(b.dataset.page);
+      if (n < 1 || n > getPages().length) return;
+      state.page = n; state.listScroll = 0; render();
+    }));
+
+    app.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
+      state.resultFilter = b.dataset.filter; render();
+    }));
+
+    app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => actions[b.dataset.act]?.()));
+  }
+
+  const actions = {
+    back() { state.view = 'list'; state.postId = null; render(); },
+    summary() { state.summaryOpen = !state.summaryOpen; render(); },
+    end() {
+      const n = Object.values(state.marks).filter(v => v === 'human').length;
+      if (n === 0 && !confirm('생존자로 지목한 글이 없습니다. 그래도 일과를 마감할까요?')) return;
+      state.modal = 'result'; state.resultFilter = 'all'; state.summaryOpen = false; render();
+    },
+    'close-modal'() { state.modal = null; render(); },
+    next() {
+      const g = grade();
+      state.history = state.history.filter(h => h.day !== state.day);
+      state.history.push({ day: state.day, correct: g.correct, total: g.total, found: g.found, humans: g.humans, wrongPicks: g.wrongPicks });
+      if (state.day >= TOTAL_DAYS) { state.modal = 'final'; render(); return; }
+      Object.assign(state, { day: state.day + 1, page: 1, view: 'list', postId: null, marks: {}, modal: null, listScroll: 0 });
+      render();
+    },
+    restart() {
+      Object.assign(state, { day: 1, page: 1, view: 'list', postId: null, marks: {}, modal: null, history: [], listScroll: 0, summaryOpen: false });
+      render();
+    },
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
