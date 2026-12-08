@@ -1,7 +1,9 @@
 # 등장 계정 설정 (플레이어에게 보이지 않음)
 
 > 원문: [`계정_설정안_1.txt`](./계정_설정안_1.txt). 이 문서는 원문을 항목별로 정리한 것이며, 원문과 다를 경우 원문이 우선합니다.
-> 이전에 Claude가 임시로 만든 계정안은 [`archive/accounts_draft_claude.md`](./archive/accounts_draft_claude.md)에 보관되어 있습니다. (현재 `data/day1.js`는 이 이전 안으로 작성되어 있음)
+> 이전에 Claude가 임시로 만든 계정안은 [`archive/accounts_draft_claude.md`](./archive/accounts_draft_claude.md)에 보관되어 있습니다. (사용 중지)
+>
+> **데이터 id 매핑:** 번호 N = `accN` (예: 1 졸업시켜줘제발 = `acc01`, 8 전공책팝니다 = `acc08`)
 
 ## 8개 계정 한눈에 보기
 
