@@ -1,5 +1,6 @@
 // ===================================================================
-// 계정 목록 (닉네임 계정). 게시글·댓글의 authorId가 여기의 id를 가리킵니다.
+// 계정 목록. 게시글·댓글의 authorId(닉네임 계정) 또는 anonId(익명 계정)가 여기의 id를 가리킵니다.
+// anonymous: true 인 계정은 화면에 '익명'으로만 보이고, 결과 화면에서만 revealName이 공개됩니다.
 // 인물 설정·말투·정체는 docs/setting/accounts.md 참고
 // ===================================================================
 window.GAME_DATA = window.GAME_DATA || { days: [] };
@@ -35,5 +36,29 @@ window.GAME_DATA.accounts = [
   {
     "id": "acc08",
     "nickname": "전공책팝니다"
+  },
+  {
+    "id": "anonA",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 A (경계심 강한 생존자)"
+  },
+  {
+    "id": "anonB",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 B (분탕러)"
+  },
+  {
+    "id": "anonC",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 C (물자 비축가)"
+  },
+  {
+    "id": "anonD",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 D (고층 관찰자)"
   }
 ];
