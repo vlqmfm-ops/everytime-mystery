@@ -72,5 +72,23 @@ window.GAME_DATA.accounts = [
     "nickname": "익명",
     "anonymous": true,
     "revealName": "익명 괴물 2"
+  },
+  {
+    "id": "anonM3",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 괴물 3 (껍질을 쓴 것)"
+  },
+  {
+    "id": "anonV",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 (중도 2층에 숨어 있던 사람)"
+  },
+  {
+    "id": "anonVM",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 (그 사람의 껍질을 쓴 것)"
   }
 ];

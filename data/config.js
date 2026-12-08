@@ -3,11 +3,11 @@
 // 이 파일의 텍스트만 바꾸면 게임에 바로 반영됩니다. (스키마: README.md 참고)
 // ===================================================================
 window.GAME_DATA = window.GAME_DATA || { days: [] };
-// totalDays: 플레이할 날짜 수. 새 날짜를 완성할 때마다 1씩 올리세요 (현재 24.04.08, 24.04.13 완성).
+// totalDays: 플레이할 날짜 수. 새 날짜를 완성할 때마다 1씩 올리세요 (현재 24.04.08, 24.04.13, 24.04.16 완성).
 window.GAME_DATA.config = {
   "boardName": "자유게시판",
   "schoolName": "OO대학교 에브리타임",
-  "totalDays": 2,
+  "totalDays": 3,
   "title": "에타 괴담: 생존자를 찾아라",
   "endingText": "최종 엔딩 텍스트 더미 (총점에 따라 분기하려면 endings 배열을 활용)",
   "endings": [
