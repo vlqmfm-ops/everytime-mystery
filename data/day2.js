@@ -1,584 +1,313 @@
 // ===================================================================
-// Day 2 데이터 (정답은 answers, 게시글은 pages)
-// 이 파일의 텍스트만 바꾸면 게임에 바로 반영됩니다. (스키마: README.md 참고)
+// Day 2 데이터 — 기획표: docs/plan/day2.md
+// 작성 규칙: docs/templates/post-template.md / 다음 날짜 규칙: docs/plan/next-days.md
+// 시점: 24.04.13 (사태 발생 약 19일째). 24.04.10 밤 전기 끊김, 데이터 통신만 겨우 됨.
 // ===================================================================
 window.GAME_DATA.days.push({
-  "day": 2,
-  "date": "24.04.09",
-  "dayTitle": "",
-  "intro": "세계관 설명 더미 텍스트",
-  "dayExplanation": "세계관 설명 더미 텍스트 (결과 화면)",
-  "answers": [
-    {
-      "accountId": "acc01",
-      "isHuman": true,
-      "explanation": "[해설] Day 2 계정01_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc02",
-      "isHuman": false,
-      "explanation": "[해설] Day 2 계정02_닉네임: 괴물인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc03",
-      "isHuman": true,
-      "explanation": "[해설] Day 2 계정03_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc04",
-      "isHuman": false,
-      "explanation": "[해설] Day 2 계정04_닉네임: 괴물인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc05",
-      "isHuman": true,
-      "explanation": "[해설] Day 2 계정05_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc06",
-      "isHuman": true,
-      "explanation": "[해설] Day 2 계정06_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc07",
-      "isHuman": false,
-      "explanation": "[해설] Day 2 계정07_닉네임: 괴물인 근거를 여기에 작성합니다."
-    },
-    {
-      "accountId": "acc08",
-      "isHuman": false,
-      "explanation": "[해설] Day 2 계정08_닉네임: 괴물인 근거를 여기에 작성합니다."
-    }
+  day: 2,
+  date: "24.04.13",
+  dayTitle: "",
+  intro: "그것이 나타난 지 19일. 사흘 전 밤, 캠퍼스의 전기가 끊겼다.\n와이파이는 죽었고 휴대폰 데이터만 겨우 잡힌다. 사람들은 남은 배터리만큼만 글을 쓴다.",
+  dayExplanation: "그것들 중에는 사람이었던 것이 있다. 정수되지 않은 물, 빗물을 마신 사람은 변한다.\n사람을 먹고 그 껍질을 뒤집어쓴 것도 있다. 그것들은 누군가를 흉내 내지 않는다. 그저 사람인 척하는 법을 배워 갈 뿐이다.",
+
+  answers: [
+    { accountId: "acc01", isHuman: true,
+      explanation: "정전 이후 상황을 요점만 정리하고, 닉네임 대신 익명을 쓰라고 권한다. 연결통로·건물 이야기도 24.04.08과 같은 지리 지식 그대로다. 새내기탈출 계정의 '복귀'에 바로 반가워하지 않고 '확인할 방법이 없다'며 선을 그었다." },
+    { accountId: "acc02", isHuman: true,
+      explanation: "초성체와 털털한 말투가 그대로다. 컵라면이 두 개 남았다면서도 남에게 넘기지 않고, '국밥 같이 갈 사람 모집'이라는 자기 농담을 기억해 다시 꺼낸다. 물 나누자는 새내기탈출 계정에는 '어디냐고 묻는 거 보니 좀 이상함'이라고 의심했다." },
+    { accountId: "acc03", isHuman: true,
+      explanation: "자조 개그와 공학적 추측이 그대로다. 24.04.08에 자기가 쓴 '비상전원' 이야기를 기억하고 이어서 분석한다. 문 앞 책상 바리케이드 이야기도 계속된다." },
+    { accountId: "acc04", isHuman: false,
+      explanation: "계정 탈취. 24.04.11 새벽 이후 소식이 끊겼던 새내기탈출 계정이 갑자기 '잘 지내고 있다'며 돌아왔다. 하지만 원래 주인의 오타, 물음표·느낌표, 'ㅠㅠ', '~여' 말투가 전부 사라지고 단정한 존댓말만 남았다. 지리를 몰라 선배들에게 묻던 1학년이 '학생회관 지하에 물이 있다'며 장소를 안내하고, 사람들에게 모이자고 하며 위치를 묻는다. 그것은 원래 주인을 흉내 내지 않는다. 사람인 척할 뿐이다." },
+    { accountId: "acc05", isHuman: true,
+      explanation: "건조한 관찰 기록. '정장 차림의 무언가가 벽을 타고 기어다녔다'는 목격을 하면서도 '교수였는지는 모른다'고 단정하지 않는다. 지하수는 괜찮다는 말을 들었지만 확인하지 못했다는 전제도 붙였다." },
+    { accountId: "acc07", isHuman: true,
+      explanation: "함정 계정 (정신이상 인간). 문장은 멀쩡하지만 '교수님이 천장에 붙어서 출석을 부른다'는 망상을 이어 간다. 생물학도의 '벽을 타는 개체' 목격과 묘하게 겹친다. 그리고 이번에도 대답하지 않았다 — 망상 속에서도 살아남는 쪽을 고른다." },
+    { accountId: "acc08", isHuman: false,
+      explanation: "어순은 이제 거의 맞다. 하지만 전기도 없는 지금 전공책을 팔고 중간고사 범위를 묻는다. 사건 이전의 화제를 '지금 일'처럼 말하고, 여전히 '어디 계세요'로 끝난다. 다른 익명 괴물과 말이 맞지 않는 대화를 주고받았다." },
+
+    { accountId: "anonA", isHuman: true,
+      explanation: "익명 A. 새내기탈출 계정의 복귀에도, 물을 나누자는 글에도 '답하지 마셈', '가지 마셈'만 짧게 남겼다." },
+    { accountId: "anonB", isHuman: true,
+      explanation: "익명 B (함정). '전기 내일 들어온대'라는 가짜 소식으로 사람들을 들뜨게 해 놓고 'ㄹㅇ 믿었냐ㅋㅋ'라며 조롱한다. 문장은 멀쩡하고, 반응을 즐긴다. 악의적인 사람이지 괴물이 아니다." },
+    { accountId: "anonC", isHuman: true,
+      explanation: "익명 C. 여전히 사무적인 거래 말투로 보조배터리를 찾는다. 24.04.08에 진통제를 거래하기로 했던 상대(음대연습벌레)가 그 뒤로 쪽지에 답이 없다고 건조하게 적었다." },
+    { accountId: "anonD", isHuman: true,
+      explanation: "익명 D. 말줄임표 섞인 짧은 문장으로, 사흘 전 밤 기숙사 쪽으로 큰 것이 들어가는 걸 봤다고 털어놓는다. 어디서 봤는지는 이번에도 말하지 않는다." },
+    { accountId: "anonM1", isHuman: false,
+      explanation: "익명 괴물. 벚꽃 구경, 학식 메뉴, 축제 라인업 — 사건 이전 4월에 올라왔을 법한 글을 지금 일처럼 그대로 올린다. 사람들의 '지금 그게 되냐'는 댓글엔 답하지 못하고, 다른 익명 괴물과 서로 말이 맞지 않는 대화를 한다." },
+    { accountId: "anonM2", isHuman: false,
+      explanation: "익명 괴물. 과팅, 도서관 자리, 수강정정 — 사건 이전 학기 초의 글을 지금 일처럼 올린다. 다른 익명 괴물과 댓글을 주고받지만 질문과 대답이 하나도 맞물리지 않는다." },
   ],
-  "pages": [
+
+  pages: [
+    // ======================= 1페이지 =======================
     {
-      "page": 1,
-      "posts": [
+      page: 1,
+      posts: [
         {
-          "id": "d2-p1-01",
-          "title": "2일차 1페이지 게시글 1 제목 더미",
-          "content": "2일차 1페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc07",
-          "timestamp": "12/02 10:14",
-          "likes": 10,
-          "comments": [
-            {
-              "id": "d2-p1-01-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 1페이지 게시글 1 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 11:07",
-              "likes": 3
-            },
-            {
-              "id": "d2-p1-01-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 1페이지 게시글 1 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 11:14",
-              "likes": 3
-            },
-            {
-              "id": "d2-p1-01-c3",
-              "authorId": "acc02",
-              "content": "2일차 1페이지 게시글 1 댓글 3 더미 (계정 댓글)",
-              "timestamp": "12/02 11:21",
-              "likes": 1
-            }
-          ]
+          id: "d2-p1-01",
+          title: "벚꽃 지기 전에 보러 갈 사람",
+          content: "이번 주 지나면 벚꽃 다 진대요\n중도 앞 벚꽃길 사진 찍으러 갈 사람 구해요\n저녁에 같이 가요! 어디 계세요?",
+          authorId: null, anonId: "anonM1",
+          timestamp: "04/13 23:12",
+          likes: 0,
+          comments: [
+            { id: "d2-p1-01-c1", authorId: null, anonId: "anonM2", author: "익명1", content: "저도 가고 싶어요 수강정정 끝나고 시간 돼요", timestamp: "04/13 23:13", likes: 0 },
+            { id: "d2-p1-01-c2", authorId: null, anonId: "anonM1", author: "익명(글쓴이)", content: "네 학식 같이 먹어요 어디 계세요?", timestamp: "04/13 23:14", likes: 0 },
+            { id: "d2-p1-01-c3", authorId: null, anonId: "anonM2", author: "익명1", content: "벚꽃 좋아요 과팅도 해요", timestamp: "04/13 23:15", likes: 0 },
+            { id: "d2-p1-01-c4", authorId: null, author: "익명2", content: "벚꽃 다 졌겠다 진짜… 올해는 한 번도 못 봤네", timestamp: "04/13 23:20", likes: 3 },
+          ],
         },
         {
-          "id": "d2-p1-02",
-          "title": "2일차 1페이지 게시글 2 제목 더미",
-          "content": "2일차 1페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc02",
-          "timestamp": "12/02 11:02",
-          "likes": 3,
-          "comments": [
-            {
-              "id": "d2-p1-02-c1",
-              "authorId": "acc04",
-              "content": "2일차 1페이지 게시글 2 댓글 1 더미 (계정 댓글)",
-              "timestamp": "12/02 12:07",
-              "likes": 3
-            },
-            {
-              "id": "d2-p1-02-c2",
-              "authorId": "acc05",
-              "content": "2일차 1페이지 게시글 2 댓글 2 더미 (계정 댓글)",
-              "timestamp": "12/02 12:14",
-              "likes": 2
-            },
-            {
-              "id": "d2-p1-02-c3",
-              "authorId": null,
-              "author": "익명3",
-              "content": "2일차 1페이지 게시글 2 댓글 3 더미 (익명 댓글)",
-              "timestamp": "12/02 12:21",
-              "likes": 0
-            }
-          ]
+          id: "d2-p1-02",
+          title: "다들 잘 지내고 계신가요?",
+          content: "오랜만에 글 남깁니다.\n저는 무사히 잘 지내고 있습니다. 걱정해 주신 분들 감사합니다.\n혼자 있으니 너무 외롭네요. 근처에 계신 분들과 같이 지내고 싶습니다.\n다들 어디 계세요?",
+          authorId: "acc04",
+          timestamp: "04/13 22:40",
+          likes: 2,
+          comments: [
+            { id: "d2-p1-02-c1", authorId: null, author: "익명1", content: "헐 살아계셨어요?? 11일 이후로 글이 없어서 다들 걱정했는데", timestamp: "04/13 22:42", likes: 4 },
+            { id: "d2-p1-02-c2", authorId: "acc01", content: "무사하시다니 다행입니다. 다만 어디 계신지는 쓰지 마시고, 묻지도 마세요.", timestamp: "04/13 22:45", likes: 7 },
+            { id: "d2-p1-02-c3", authorId: "acc04", content: "네, 알겠습니다. 감사합니다. 같이 있으면 더 안전할 것 같아서요. 어디 계세요?", timestamp: "04/13 22:46", likes: 0 },
+            { id: "d2-p1-02-c4", authorId: null, anonId: "anonA", author: "익명2", content: "답하지 마셈.", timestamp: "04/13 22:47", likes: 9 },
+            { id: "d2-p1-02-c5", authorId: null, author: "익명3", content: "근데 이분 원래 이렇게 말했나…? 원래 ㅠㅠ 엄청 쓰던 사람 아님?", timestamp: "04/13 22:51", likes: 11 },
+          ],
         },
         {
-          "id": "d2-p1-03",
-          "title": "2일차 1페이지 게시글 3 제목 더미",
-          "content": "2일차 1페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc03",
-          "timestamp": "12/02 12:33",
-          "likes": 12,
-          "comments": [
-            {
-              "id": "d2-p1-03-c1",
-              "authorId": "acc08",
-              "content": "2일차 1페이지 게시글 3 댓글 1 더미 (계정 댓글)",
-              "timestamp": "12/02 13:07",
-              "likes": 1
-            },
-            {
-              "id": "d2-p1-03-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 1페이지 게시글 3 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 13:14",
-              "likes": 3
-            }
-          ]
+          id: "d2-p1-03",
+          title: "전기 끊긴 뒤로 정리합니다",
+          content: "10일 밤에 전기가 끊긴 뒤로 정리합니다. 이번에도 확실한 건 없습니다.\n\n1. 와이파이는 죽었습니다. 데이터는 아직 잡히지만 언제 끊길지 모릅니다.\n2. 충전이 안 됩니다. 에타는 하루 한두 번만 들어오세요.\n3. 닉네임 계정 대신 익명으로 쓰시길 권합니다. 계정이 누구 손에 넘어갈지 모릅니다.\n4. 지하수는 괜찮다는 말이 돕니다. 저는 확인하지 못했습니다.\n\n다들 버팁시다.",
+          authorId: "acc01",
+          timestamp: "04/13 21:55",
+          likes: 14,
+          comments: [
+            { id: "d2-p1-03-c1", authorId: null, author: "익명1", content: "3번 공감. 나도 그래서 익명으로 바꿈", timestamp: "04/13 21:58", likes: 6 },
+            { id: "d2-p1-03-c2", authorId: "acc03", content: "4번 진짜면 공학관 쪽 관정 아직 살아있을 수도… 근데 펌프가 전기로 돌아서 의미 없음 ㅋㅋ(울음)", timestamp: "04/13 22:01", likes: 5 },
+            { id: "d2-p1-03-c3", authorId: null, anonId: "anonC", author: "익명2", content: "보조배터리 구함. 생수 1병 줌.", timestamp: "04/13 22:03", likes: 2 },
+            { id: "d2-p1-03-c4", authorId: "acc08", content: "정리 감사합니다. 전공책도 정리해서 팔아요. 어디 계세요?", timestamp: "04/13 22:05", likes: 0 },
+          ],
         },
         {
-          "id": "d2-p1-04",
-          "title": "2일차 1페이지 게시글 4 제목 더미",
-          "content": "2일차 1페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc01",
-          "timestamp": "12/02 13:01",
-          "likes": 13,
-          "comments": [
-            {
-              "id": "d2-p1-04-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 1페이지 게시글 4 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 14:07",
-              "likes": 1
-            },
-            {
-              "id": "d2-p1-04-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 1페이지 게시글 4 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 14:14",
-              "likes": 0
-            }
-          ]
+          id: "d2-p1-04",
+          title: "과팅 하실 분 구해요",
+          content: "저희 과 3명이고 이번 주 금요일 저녁 괜찮으신 분!\n분위기 좋은 곳 알아요\n과 상관없이 연락 주세요 어디 계세요?",
+          authorId: null, anonId: "anonM2",
+          timestamp: "04/13 20:30",
+          likes: 1,
+          comments: [
+            { id: "d2-p1-04-c1", authorId: null, anonId: "anonM1", author: "익명1", content: "오늘 학식 돈까스래요 같이 가요", timestamp: "04/13 20:31", likes: 0 },
+            { id: "d2-p1-04-c2", authorId: null, anonId: "anonM2", author: "익명(글쓴이)", content: "네 감사합니다 도서관 자리 있어요", timestamp: "04/13 20:32", likes: 0 },
+            { id: "d2-p1-04-c3", authorId: null, anonId: "anonM1", author: "익명1", content: "벚꽃 보러 가요 축제 라인업 좋아요", timestamp: "04/13 20:33", likes: 0 },
+            { id: "d2-p1-04-c4", authorId: null, author: "익명2", content: "얘네 둘이 뭐하는 거임…? 대화가 하나도 안 맞는데", timestamp: "04/13 20:40", likes: 8 },
+          ],
         },
         {
-          "id": "d2-p1-05",
-          "title": "2일차 1페이지 게시글 5 제목 더미",
-          "content": "2일차 1페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc08",
-          "timestamp": "12/02 14:28",
-          "likes": 12,
-          "comments": [
-            {
-              "id": "d2-p1-05-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 1페이지 게시글 5 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 15:07",
-              "likes": 1
-            },
-            {
-              "id": "d2-p1-05-c2",
-              "authorId": "acc02",
-              "content": "2일차 1페이지 게시글 5 댓글 2 더미 (계정 댓글)",
-              "timestamp": "12/02 15:14",
-              "likes": 0
-            }
-          ]
+          id: "d2-p1-05",
+          title: "새내기탈출님 마지막 글 기억하는 사람",
+          content: "11일 새벽에 새내기탈출님이 쓴 글 기억함?\n'문 앞에 뭐 있어요 숨 참고 있어요' 그게 마지막이었음\n그 뒤로 댓글 하나 없었는데\n오늘 그 계정으로 멀쩡한 글 올라온 거 봤음?",
+          authorId: null,
+          timestamp: "04/13 19:48",
+          likes: 12,
+          comments: [
+            { id: "d2-p1-05-c1", authorId: null, author: "익명1", content: "봤음… 살아있어서 다행이라고 생각했는데 듣고 보니 좀 소름", timestamp: "04/13 19:52", likes: 6 },
+            { id: "d2-p1-05-c2", authorId: "acc02", content: "그분 원래 오타 엄청 내고 ㅠㅠ 달고 살았잖아. 오늘 글은 너무 깔끔함", timestamp: "04/13 19:55", likes: 10 },
+            { id: "d2-p1-05-c3", authorId: null, anonId: "anonA", author: "익명2", content: "그 계정에 위치 말하지 마셈.", timestamp: "04/13 19:56", likes: 8 },
+            { id: "d2-p1-05-c4", authorId: null, author: "익명(글쓴이)", content: "그냥 무서워서 말투 바뀐 거면 좋겠다", timestamp: "04/13 20:02", likes: 4 },
+          ],
         },
         {
-          "id": "d2-p1-06",
-          "title": "2일차 1페이지 게시글 6 제목 더미",
-          "content": "2일차 1페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc01",
-          "timestamp": "12/02 15:50",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p1-06-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 1페이지 게시글 6 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 16:07",
-              "likes": 1
-            },
-            {
-              "id": "d2-p1-06-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 1페이지 게시글 6 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 16:14",
-              "likes": 1
-            },
-            {
-              "id": "d2-p1-06-c3",
-              "authorId": "acc08",
-              "content": "2일차 1페이지 게시글 6 댓글 3 더미 (계정 댓글)",
-              "timestamp": "12/02 16:21",
-              "likes": 0
-            },
-            {
-              "id": "d2-p1-06-c4",
-              "authorId": null,
-              "author": "익명4",
-              "content": "2일차 1페이지 게시글 6 댓글 4 더미 (익명 댓글)",
-              "timestamp": "12/02 16:28",
-              "likes": 2
-            }
-          ]
-        }
-      ]
+          id: "d2-p1-06",
+          title: "전공책 필요하신 분 계신가요",
+          content: "안녕하세요. 전공책 깨끗하게 썼고 필기 거의 없어요.\n일반화학, 미적분학 있습니다. 반값에 드려요.\n직접 만나서 드리고 싶어요. 어디 계세요?",
+          authorId: "acc08",
+          timestamp: "04/13 18:20",
+          likes: 0,
+          comments: [
+            { id: "d2-p1-06-c1", authorId: null, author: "익명1", content: "이 상황에 전공책을 왜 팖…", timestamp: "04/13 18:23", likes: 5 },
+            { id: "d2-p1-06-c2", authorId: "acc08", content: "깨끗해요. 반값이에요. 어디 계세요?", timestamp: "04/13 18:24", likes: 0 },
+            { id: "d2-p1-06-c3", authorId: null, anonId: "anonM2", author: "익명2", content: "수강정정 기간 언제까지예요?", timestamp: "04/13 18:25", likes: 0 },
+            { id: "d2-p1-06-c4", authorId: "acc08", content: "네 감사합니다. 정문에서 만나요.", timestamp: "04/13 18:26", likes: 0 },
+            { id: "d2-p1-06-c5", authorId: null, author: "익명3", content: "저번엔 말이 다 깨지더니 요즘은 말은 멀쩡하네. 내용만 이상함", timestamp: "04/13 18:31", likes: 7 },
+          ],
+        },
+      ],
     },
+
+    // ======================= 2페이지 =======================
     {
-      "page": 2,
-      "posts": [
+      page: 2,
+      posts: [
         {
-          "id": "d2-p2-01",
-          "title": "2일차 2페이지 게시글 1 제목 더미",
-          "content": "2일차 2페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc01",
-          "timestamp": "12/02 10:46",
-          "likes": 7,
-          "comments": [
-            {
-              "id": "d2-p2-01-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 2페이지 게시글 1 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 11:07",
-              "likes": 2
-            },
-            {
-              "id": "d2-p2-01-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 2페이지 게시글 1 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 11:14",
-              "likes": 3
-            },
-            {
-              "id": "d2-p2-01-c3",
-              "authorId": "acc02",
-              "content": "2일차 2페이지 게시글 1 댓글 3 더미 (계정 댓글)",
-              "timestamp": "12/02 11:21",
-              "likes": 3
-            },
-            {
-              "id": "d2-p2-01-c4",
-              "authorId": "acc05",
-              "content": "2일차 2페이지 게시글 1 댓글 4 더미 (계정 댓글)",
-              "timestamp": "12/02 11:28",
-              "likes": 2
-            }
-          ]
+          id: "d2-p2-01",
+          title: "벽을 타고 기어다니는 것을 봤습니다",
+          content: "어제 저녁에 본 것만 씁니다. 확실하지 않습니다.\n\n- 건물 외벽을 타고 위로 기어 올라가는 것을 봤습니다.\n- 정장 차림 같았습니다. 팔다리가 사람보다 훨씬 길었습니다.\n- 창문 하나하나 앞에서 멈췄다가 다시 움직였습니다.\n\n교수였는지는 모릅니다. 창문 커튼은 꼭 치세요.",
+          authorId: "acc05",
+          timestamp: "04/13 17:05",
+          likes: 17,
+          comments: [
+            { id: "d2-p2-01-c1", authorId: null, author: "익명1", content: "정장…? 그럼 사람이었던 거임?", timestamp: "04/13 17:08", likes: 9 },
+            { id: "d2-p2-01-c2", authorId: "acc05", content: "모릅니다. 그렇게 보였을 뿐입니다.", timestamp: "04/13 17:10", likes: 6 },
+            { id: "d2-p2-01-c3", authorId: "acc07", content: "그거 교수님이야. 출석 부르러 다니시는 거야. 창문마다 이름 확인하시는 거야.", timestamp: "04/13 17:13", likes: 0 },
+            { id: "d2-p2-01-c4", authorId: null, author: "익명2", content: "저 사람 말 미친 소리인 줄 알았는데 오늘은 좀 무섭다", timestamp: "04/13 17:15", likes: 11 },
+          ],
         },
         {
-          "id": "d2-p2-02",
-          "title": "2일차 2페이지 게시글 2 제목 더미",
-          "content": "2일차 2페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc08",
-          "timestamp": "12/02 11:01",
-          "likes": 5,
-          "comments": [
-            {
-              "id": "d2-p2-02-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 2페이지 게시글 2 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 12:07",
-              "likes": 3
-            },
-            {
-              "id": "d2-p2-02-c2",
-              "authorId": "acc01",
-              "content": "2일차 2페이지 게시글 2 댓글 2 더미 (계정 댓글)",
-              "timestamp": "12/02 12:14",
-              "likes": 1
-            },
-            {
-              "id": "d2-p2-02-c3",
-              "authorId": null,
-              "author": "익명3",
-              "content": "2일차 2페이지 게시글 2 댓글 3 더미 (익명 댓글)",
-              "timestamp": "12/02 12:21",
-              "likes": 2
-            }
-          ]
+          id: "d2-p2-02",
+          title: "오늘 학식 뭐 나와요?",
+          content: "오늘 학식 메뉴 아시는 분?\n돈까스면 바로 갈게요\n같이 먹을 사람도 구해요 어디 계세요?",
+          authorId: null, anonId: "anonM1",
+          timestamp: "04/13 15:42",
+          likes: 0,
+          comments: [
+            { id: "d2-p2-02-c1", authorId: null, anonId: "anonM2", author: "익명1", content: "도서관 자리 맡아드릴게요", timestamp: "04/13 15:43", likes: 0 },
+            { id: "d2-p2-02-c2", authorId: null, anonId: "anonM1", author: "익명(글쓴이)", content: "네 축제 라인업 좋아요 어디 계세요?", timestamp: "04/13 15:44", likes: 0 },
+            { id: "d2-p2-02-c3", authorId: "acc02", content: "학식ㅋㅋ 학관 불 꺼진 지가 언젠데", timestamp: "04/13 15:50", likes: 4 },
+          ],
         },
         {
-          "id": "d2-p2-03",
-          "title": "2일차 2페이지 게시글 3 제목 더미",
-          "content": "2일차 2페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc02",
-          "timestamp": "12/02 12:19",
-          "likes": 3,
-          "comments": [
-            {
-              "id": "d2-p2-03-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 2페이지 게시글 3 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 13:07",
-              "likes": 3
-            },
-            {
-              "id": "d2-p2-03-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 2페이지 게시글 3 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 13:14",
-              "likes": 1
-            },
-            {
-              "id": "d2-p2-03-c3",
-              "authorId": null,
-              "author": "익명3",
-              "content": "2일차 2페이지 게시글 3 댓글 3 더미 (익명 댓글)",
-              "timestamp": "12/02 13:21",
-              "likes": 1
-            }
-          ]
+          id: "d2-p2-03",
+          title: "전기 내일 들어온대",
+          content: "공대 교수가 그러는데 내일 오전에 전기 복구된대ㅋㅋ\n충전기 미리 꽂아놔라\n복구되면 정문으로 구조 버스도 온다더라",
+          authorId: null, anonId: "anonB",
+          timestamp: "04/13 14:30",
+          likes: 3,
+          comments: [
+            { id: "d2-p2-03-c1", authorId: null, author: "익명1", content: "진짜임??? 출처 있음?", timestamp: "04/13 14:31", likes: 2 },
+            { id: "d2-p2-03-c2", authorId: "acc03", content: "변전설비 상태 생각하면 하루 만에 복구는 불가능함… 믿지 마세요", timestamp: "04/13 14:34", likes: 9 },
+            { id: "d2-p2-03-c3", authorId: null, anonId: "anonB", author: "익명(글쓴이)", content: "ㄹㅇ 믿었냐ㅋㅋㅋ 충전기 꽂아놓고 기다려 봐 ㅋㅋ", timestamp: "04/13 14:36", likes: 0 },
+            { id: "d2-p2-03-c4", authorId: null, anonId: "anonA", author: "익명2", content: "정문 가지 마셈.", timestamp: "04/13 14:37", likes: 10 },
+          ],
         },
         {
-          "id": "d2-p2-04",
-          "title": "2일차 2페이지 게시글 4 제목 더미",
-          "content": "2일차 2페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc04",
-          "timestamp": "12/02 13:12",
-          "likes": 14,
-          "comments": [
-            {
-              "id": "d2-p2-04-c1",
-              "authorId": "acc06",
-              "content": "2일차 2페이지 게시글 4 댓글 1 더미 (계정 댓글)",
-              "timestamp": "12/02 14:07",
-              "likes": 3
-            },
-            {
-              "id": "d2-p2-04-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 2페이지 게시글 4 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 14:14",
-              "likes": 2
-            },
-            {
-              "id": "d2-p2-04-c3",
-              "authorId": null,
-              "author": "익명3",
-              "content": "2일차 2페이지 게시글 4 댓글 3 더미 (익명 댓글)",
-              "timestamp": "12/02 14:21",
-              "likes": 1
-            },
-            {
-              "id": "d2-p2-04-c4",
-              "authorId": null,
-              "author": "익명4",
-              "content": "2일차 2페이지 게시글 4 댓글 4 더미 (익명 댓글)",
-              "timestamp": "12/02 14:28",
-              "likes": 1
-            }
-          ]
+          id: "d2-p2-04",
+          title: "도서관 자리 맡아주실 분",
+          content: "중도 3층 열람실 자리 맡아주실 분 구해요\n시험기간이라 자리가 없네요\n음료 사드릴게요 어디 계세요?",
+          authorId: null, anonId: "anonM2",
+          timestamp: "04/13 13:10",
+          likes: 0,
+          comments: [
+            { id: "d2-p2-04-c1", authorId: null, anonId: "anonM1", author: "익명1", content: "벚꽃 같이 봐요", timestamp: "04/13 13:11", likes: 0 },
+            { id: "d2-p2-04-c2", authorId: null, anonId: "anonM2", author: "익명(글쓴이)", content: "네 과팅 금요일이에요", timestamp: "04/13 13:12", likes: 0 },
+          ],
         },
         {
-          "id": "d2-p2-05",
-          "title": "2일차 2페이지 게시글 5 제목 더미",
-          "content": "2일차 2페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc04",
-          "timestamp": "12/02 14:53",
-          "likes": 19,
-          "comments": [
-            {
-              "id": "d2-p2-05-c1",
-              "authorId": "acc06",
-              "content": "2일차 2페이지 게시글 5 댓글 1 더미 (계정 댓글)",
-              "timestamp": "12/02 15:07",
-              "likes": 1
-            },
-            {
-              "id": "d2-p2-05-c2",
-              "authorId": "acc08",
-              "content": "2일차 2페이지 게시글 5 댓글 2 더미 (계정 댓글)",
-              "timestamp": "12/02 15:14",
-              "likes": 1
-            }
-          ]
+          id: "d2-p2-05",
+          title: "컵라면 두 개 남음ㅋㅋ",
+          content: "컵라면 두 개 남음ㅋㅋ\n물 끓일 전기도 없어서 그냥 부숴 먹는 중 ㅇㅇ\n사태 끝나면 국밥 같이 갈 사람 모집한 거 아직 유효함\n근데 모집 인원이 점점 줄어드는 듯",
+          authorId: "acc02",
+          timestamp: "04/13 11:58",
+          likes: 15,
+          comments: [
+            { id: "d2-p2-05-c1", authorId: null, author: "익명1", content: "부숴 먹는 거 의외로 맛있음 스프 뿌려서", timestamp: "04/13 12:01", likes: 5 },
+            { id: "d2-p2-05-c2", authorId: "acc03", content: "국밥 대기 명단 아직 있음? 저 아직 살아있음", timestamp: "04/13 12:04", likes: 8 },
+            { id: "d2-p2-05-c3", authorId: "acc02", content: "ㅇㅇ 너 포함 ㅋㅋ", timestamp: "04/13 12:05", likes: 4 },
+            { id: "d2-p2-05-c4", authorId: null, author: "익명2", content: "저번에 저요 했던 새내기 분은…", timestamp: "04/13 12:09", likes: 7 },
+            { id: "d2-p2-05-c5", authorId: "acc02", content: "…모르겠다", timestamp: "04/13 12:15", likes: 6 },
+          ],
         },
         {
-          "id": "d2-p2-06",
-          "title": "2일차 2페이지 게시글 6 제목 더미",
-          "content": "2일차 2페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "authorId": "acc02",
-          "timestamp": "12/02 15:24",
-          "likes": 14,
-          "comments": [
-            {
-              "id": "d2-p2-06-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "2일차 2페이지 게시글 6 댓글 1 더미 (익명 댓글)",
-              "timestamp": "12/02 16:07",
-              "likes": 0
-            },
-            {
-              "id": "d2-p2-06-c2",
-              "authorId": null,
-              "author": "익명2",
-              "content": "2일차 2페이지 게시글 6 댓글 2 더미 (익명 댓글)",
-              "timestamp": "12/02 16:14",
-              "likes": 1
-            },
-            {
-              "id": "d2-p2-06-c3",
-              "authorId": null,
-              "author": "익명3",
-              "content": "2일차 2페이지 게시글 6 댓글 3 더미 (익명 댓글)",
-              "timestamp": "12/02 16:21",
-              "likes": 2
-            }
-          ]
-        }
-      ]
+          id: "d2-p2-06",
+          title: "물 남으신 분 같이 나눠요",
+          content: "학생회관 지하에 생수가 좀 남아 있어요.\n혼자 들고 오기 어려우니 같이 가실 분 계시면 좋겠습니다.\n다 같이 나누면 좋잖아요. 어디 계세요?",
+          authorId: "acc04",
+          timestamp: "04/13 10:20",
+          likes: 1,
+          comments: [
+            { id: "d2-p2-06-c1", authorId: "acc02", content: "공짜로 나눈다는 사람이 어디냐고 먼저 묻는 거 보니 좀 이상함", timestamp: "04/13 10:23", likes: 9 },
+            { id: "d2-p2-06-c2", authorId: null, anonId: "anonA", author: "익명1", content: "가지 마셈.", timestamp: "04/13 10:24", likes: 8 },
+            { id: "d2-p2-06-c3", authorId: "acc04", content: "괜찮아요. 다 같이 있으면 안전해요. 어디 계세요?", timestamp: "04/13 10:26", likes: 0 },
+            { id: "d2-p2-06-c4", authorId: null, author: "익명2", content: "새내기라 학관 지하 어딘지도 모른다던 분 아니었나…", timestamp: "04/13 10:31", likes: 6 },
+          ],
+        },
+      ],
     },
+
+    // ======================= 3페이지 =======================
     {
-      "page": 3,
-      "posts": [
+      page: 3,
+      posts: [
         {
-          "id": "d2-p3-01",
-          "title": "2일차 3페이지 게시글 1 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 01:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-01-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 01:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-01",
+          title: "교수님이 천장에서 출석을 불러",
+          content: "어젯밤에 교수님이 천장에 붙어서 출석을 불렀어.\n한 명씩 이름을 부르는데 대답하는 애들은 데려가.\n나는 대답 안 했어. 결석 처리돼도 괜찮아.\n너네도 대답하지 마. 이번 학기는 그냥 F 받자.",
+          authorId: "acc07",
+          timestamp: "04/13 07:40",
+          likes: 1,
+          comments: [
+            { id: "d2-p3-01-c1", authorId: null, author: "익명1", content: "또 이 사람… 근데 오늘은 진짜 무섭다", timestamp: "04/13 07:44", likes: 6 },
+            { id: "d2-p3-01-c2", authorId: "acc05", content: "대답하지 않은 건 잘하신 겁니다. 계속 소리 내지 마세요.", timestamp: "04/13 07:46", likes: 8 },
+            { id: "d2-p3-01-c3", authorId: "acc08", content: "출석 감사합니다. 저도 대답할게요. 어디 계세요?", timestamp: "04/13 07:48", likes: 0 },
+            { id: "d2-p3-01-c4", authorId: null, author: "익명2", content: "천장이랑 벽… 위에 생물학도 글이랑 겹치는 거 나만 느낌?", timestamp: "04/13 07:52", likes: 9 },
+          ],
         },
         {
-          "id": "d2-p3-02",
-          "title": "2일차 3페이지 게시글 2 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 02:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-02-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 02:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-02",
+          title: "축제 라인업 떴냐",
+          content: "올해 축제 라인업 떴대요\n작년보다 좋은 듯\n같이 갈 사람? 어디 계세요?",
+          authorId: null, anonId: "anonM1",
+          timestamp: "04/13 06:15",
+          likes: 0,
+          comments: [
+            { id: "d2-p3-02-c1", authorId: null, anonId: "anonM2", author: "익명1", content: "수강정정 했어요 감사합니다", timestamp: "04/13 06:16", likes: 0 },
+            { id: "d2-p3-02-c2", authorId: null, anonId: "anonM1", author: "익명(글쓴이)", content: "네 학식 돈까스예요", timestamp: "04/13 06:17", likes: 0 },
+            { id: "d2-p3-02-c3", authorId: null, author: "익명2", content: "축제 생각하니까 눈물 나네. 작년에 진짜 재밌었는데", timestamp: "04/13 06:30", likes: 5 },
+          ],
         },
         {
-          "id": "d2-p3-03",
-          "title": "2일차 3페이지 게시글 3 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 03:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-03-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 03:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-03",
+          title: "사흘 전 밤에 본 거...",
+          content: "사흘 전 밤에... 전기 나가고 조금 뒤에...\n기숙사 쪽으로 큰 게 세 마리 들어갔어요...\n한참 뒤에 두 마리만 나왔어요...\n그 뒤로는... 잘 모르겠어요...",
+          authorId: null, anonId: "anonD",
+          timestamp: "04/13 04:50",
+          likes: 13,
+          comments: [
+            { id: "d2-p3-03-c1", authorId: null, author: "익명1", content: "한 마리는 아직 안에 있다는 거임…?", timestamp: "04/13 04:53", likes: 8 },
+            { id: "d2-p3-03-c2", authorId: null, anonId: "anonD", author: "익명(글쓴이)", content: "...모르겠어요... 어디서 봤는지는 말 못 해요...", timestamp: "04/13 04:55", likes: 6 },
+            { id: "d2-p3-03-c3", authorId: null, anonId: "anonC", author: "익명2", content: "음대 쪽 진통제 거래 상대도 그 뒤로 쪽지 답 없음. 참고.", timestamp: "04/13 05:01", likes: 4 },
+            { id: "d2-p3-03-c4", authorId: "acc01", content: "기숙사 쪽에 계신 분들은 문 열지 마세요. 확인하러 가지도 마세요.", timestamp: "04/13 05:05", likes: 9 },
+          ],
         },
         {
-          "id": "d2-p3-04",
-          "title": "2일차 3페이지 게시글 4 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 04:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-04-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 04:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-04",
+          title: "중간고사 범위 아시는 분",
+          content: "다음 주 중간고사 범위 아시는 분 계신가요?\n족보도 있으면 공유 부탁드려요.\n같이 공부하실 분도 구해요. 어디 계세요?",
+          authorId: "acc08",
+          timestamp: "04/13 03:30",
+          likes: 0,
+          comments: [
+            { id: "d2-p3-04-c1", authorId: null, anonId: "anonM2", author: "익명1", content: "과팅 금요일 저녁이에요", timestamp: "04/13 03:31", likes: 0 },
+            { id: "d2-p3-04-c2", authorId: "acc08", content: "네 감사합니다. 범위 알려주세요. 어디 계세요?", timestamp: "04/13 03:32", likes: 0 },
+            { id: "d2-p3-04-c3", authorId: null, author: "익명2", content: "중간고사 같은 소리 하네. 미친 사람들끼리 잘 논다", timestamp: "04/13 03:40", likes: 7 },
+          ],
         },
         {
-          "id": "d2-p3-05",
-          "title": "2일차 3페이지 게시글 5 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 05:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-05-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 05:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-05",
+          title: "정전 사흘째 공대생 뇌피셜",
+          content: "저번에 비상전원 2주는 말이 안 된다고 했잖음\n결국 10일 밤에 나감. 누가 돌리고 있었다면 그 사람도 이제 없는 거임\n데이터는 기지국 배터리로 버티는 듯. 이것도 며칠 안 남았을 거임\n\n오늘도 책상 바리케이드 점검함\n전공 성적보다 튼튼한 거 여전함\n시험이 차라리 그립다는 말 하게 될 줄 몰랐음",
+          authorId: "acc03",
+          timestamp: "04/13 02:05",
+          likes: 16,
+          comments: [
+            { id: "d2-p3-05-c1", authorId: null, author: "익명1", content: "며칠 안 남았다는 말 무섭다", timestamp: "04/13 02:08", likes: 7 },
+            { id: "d2-p3-05-c2", authorId: "acc01", content: "통신까지 끊기기 전에 각자 할 말은 미리 해 둡시다.", timestamp: "04/13 02:12", likes: 11 },
+            { id: "d2-p3-05-c3", authorId: null, author: "익명2", content: "나 9시 전공시험 보는 꿈 꿨는데 깨고 나서 좋았다가 울었음", timestamp: "04/13 02:20", likes: 9 },
+          ],
         },
         {
-          "id": "d2-p3-06",
-          "title": "2일차 3페이지 게시글 6 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 06:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-06-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 06:10",
-              "likes": 0
-            }
-          ]
+          id: "d2-p3-06",
+          title: "수강정정 기간 언제까지예요",
+          content: "수강정정 기간 언제까지인지 아시는 분?\n교양 하나 바꾸고 싶어요\n학사지원팀 어디예요? 어디 계세요?",
+          authorId: null, anonId: "anonM2",
+          timestamp: "04/13 00:40",
+          likes: 0,
+          comments: [
+            { id: "d2-p3-06-c1", authorId: null, anonId: "anonM1", author: "익명1", content: "벚꽃 지기 전에 가요", timestamp: "04/13 00:41", likes: 0 },
+            { id: "d2-p3-06-c2", authorId: null, anonId: "anonM2", author: "익명(글쓴이)", content: "네 도서관 자리 감사합니다 어디 계세요?", timestamp: "04/13 00:42", likes: 0 },
+            { id: "d2-p3-06-c3", authorId: null, anonId: "anonM1", author: "익명1", content: "축제 같이 가요 학식 먹어요", timestamp: "04/13 00:43", likes: 0 },
+          ],
         },
-        {
-          "id": "d2-p3-07",
-          "title": "2일차 3페이지 게시글 7 제목 더미",
-          "content": "3페이지 본문 더미 텍스트입니다.",
-          "authorId": null,
-          "timestamp": "04/09 07:00",
-          "likes": 0,
-          "comments": [
-            {
-              "id": "d2-p3-07-c1",
-              "authorId": null,
-              "author": "익명1",
-              "content": "댓글 더미",
-              "timestamp": "04/09 07:10",
-              "likes": 0
-            }
-          ]
-        }
-      ]
-    }
-  ]
+      ],
+    },
+  ],
 });

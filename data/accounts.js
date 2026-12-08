@@ -60,5 +60,17 @@ window.GAME_DATA.accounts = [
     "nickname": "익명",
     "anonymous": true,
     "revealName": "익명 D (고층 관찰자)"
+  },
+  {
+    "id": "anonM1",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 괴물 1"
+  },
+  {
+    "id": "anonM2",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 괴물 2"
   }
 ];
