@@ -233,6 +233,16 @@
     });
     return out;
   }
+  // 괴물이 쓴 댓글은 게시글 댓글 수에 집계되지 않는다 (세계관 설정 · 플레이어용 단서)
+  // 판정: 댓글의 authorId 또는 anonId가 그날 answers에서 isHuman: false 인 경우
+  function isMonsterComment(c, d) {
+    const id = c.authorId || c.anonId;
+    if (!id) return false;
+    const a = getAnswers(d).find(x => x.accountId === id);
+    return !!(a && a.isHuman === false);
+  }
+  const commentCount = (p, d) => p.comments.filter(c => !isMonsterComment(c, d)).length;
+
   // 숨은 작성자의 정답·해설 (없으면 평범한 인간)
   function hiddenTruth(hiddenId, d) {
     const a = hiddenId && getAnswers(d).find(x => x.accountId === hiddenId);
@@ -385,7 +395,7 @@
             <span>${esc(p.timestamp)}</span>
             ${nickHTML(p.authorId, '익명', p.id)}
             <span class="cnt-like">👍 ${p.likes}</span>
-            <span class="cnt-com">💬 ${p.comments.length}</span>
+            <span class="cnt-com">💬 ${commentCount(p)}</span>
             <span class="spacer"></span>
             ${p.authorId ? markButtons(p.authorId) : anonButtons(p.id)}
           </div>
@@ -430,10 +440,10 @@
         </div>
         <h1 class="detail-title">${esc(p.title)}</h1>
         <div class="detail-content">${esc(p.content)}</div>
-        <div class="detail-counts"><span class="cnt-like">👍 ${p.likes}</span><span class="cnt-com">💬 ${p.comments.length}</span></div>
+        <div class="detail-counts"><span class="cnt-like">👍 ${p.likes}</span><span class="cnt-com">💬 ${commentCount(p)}</span></div>
         ${p.authorId ? markButtons(p.authorId, true) : anonButtons(p.id, true, true)}
       </section>
-      <div class="comments-head">댓글 ${p.comments.length}</div>
+      <div class="comments-head">댓글 ${commentCount(p)}</div>
       ${comments}`;
   }
 
