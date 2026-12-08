@@ -1,7 +1,8 @@
 # 에타 괴담: 생존자를 찾아라 (프로토타입)
 
 에브리타임 '자유게시판' UI를 차용한 커뮤니티 게시글 분석형 추리 게임입니다.
-5일 동안 매일 올라오는 게시글을 읽고, 괴물이 아닌 **진짜 생존자(인간)** 의 글을 찾아 지목합니다.
+5일 동안 매일 올라오는 게시글을 읽고, 괴물이 아닌 **진짜 생존자(인간)의 계정**을 찾아 지목합니다.
+괴물은 죽은 사람의 계정을 쓰기 때문에, 같은 계정이라도 날에 따라 인간에서 괴물로 바뀔 수 있습니다.
 
 ## 실행
 
@@ -13,17 +14,36 @@
 index.html              게임 엔진 + UI (스토리 작업 시 수정 불필요)
 data/
   config.js             게시판 이름, 총 일수, 엔딩 설정
+  accounts.js           닉네임 계정 목록
   day1.js ~ day5.js     일차별 게시글·댓글·정답·해설  ← 여기만 채우면 됩니다
 docs/setting/
   설정_원본.txt          세계관 설정 원문
   world.md              세계관 설정 정리본
 prototype/
-  everytime_mystery_prototype.html   최초 시안 (데이터 내장 단일 파일)
+  everytime_mystery_prototype.html   최초 시안 (게시글 단위 지목, 데이터 내장 단일 파일)
 docs/                   스크린샷
 CLAUDE.md               Claude 작업용 안내 (설정 요약)
 ```
 
-## 게시글 데이터 스키마 (`data/dayN.js`)
+## 게임 방식
+
+- **지목 단위는 계정**입니다. 게시글·댓글의 닉네임 옆 [인간] / [의심] 버튼, 또는 상세 화면의 큰 버튼으로 그 글을 쓴 계정을 지목합니다.
+- **익명 글·댓글은 지목할 수 없습니다.** 분위기나 단서를 주는 용도로 쓰면 됩니다.
+- 닉네임을 누르면 **계정 프로필**이 열립니다. 그 계정의 오늘 글·댓글과 지난 일차의 활동(그날 정답 포함)을 비교할 수 있습니다.
+- 지목은 **매일 초기화**됩니다. 정답도 일차마다 따로 정합니다.
+
+## 데이터 스키마
+
+### `data/accounts.js`
+
+```js
+window.GAME_DATA.accounts = [
+  { id: "acc01", nickname: "닉네임" },
+  // ...
+];
+```
+
+### `data/dayN.js`
 
 ```js
 window.GAME_DATA.days.push({
@@ -31,6 +51,13 @@ window.GAME_DATA.days.push({
   dayTitle: "그날의 부제",
   intro: "1페이지 상단 도입 문구",
   dayExplanation: "결과 모달 상단의 그날 전체 해설",
+
+  // 그날의 정답: 채점 대상 계정 목록
+  answers: [
+    { accountId: "acc01", isHuman: true,  explanation: "생존자인 근거" },
+    { accountId: "acc03", isHuman: false, explanation: "이 날부터 괴물이 계정을 쓰는 근거" }
+  ],
+
   pages: [
     {
       page: 1,
@@ -39,15 +66,14 @@ window.GAME_DATA.days.push({
           id: "d1-p1-01",            // 고유 ID
           title: "제목",
           content: "본문\n줄바꿈 지원",
-          author: "익명",            // 또는 닉네임
+          authorId: "acc01",         // accounts.js의 id, 익명 글이면 null
           timestamp: "12/01 10:23",  // 자유 문자열 ("3분 전" 등)
           likes: 4,
           comments: [
-            { id: "d1-p1-01-c1", author: "익명1", content: "댓글", timestamp: "12/01 10:30", likes: 0 }
-            // author가 "익명(글쓴이)"이면 글쓴이 스타일로 표시
-          ],
-          isHuman: true,             // 정답: true = 생존자, false = 괴물
-          explanation: "결과 화면 해설"
+            { id: "d1-p1-01-c1", authorId: "acc05", content: "계정 댓글", timestamp: "12/01 10:30", likes: 0 },
+            { id: "d1-p1-01-c2", authorId: null, author: "익명1", content: "익명 댓글", timestamp: "12/01 10:31", likes: 0 }
+            // 댓글 authorId가 게시글 authorId와 같으면 '글쓴이' 배지가 붙습니다
+          ]
         }
       ]
     },
@@ -56,10 +82,11 @@ window.GAME_DATA.days.push({
 });
 ```
 
+- 그날 글이나 댓글을 쓴 계정은 모두 `answers`에 넣어 주세요. 빠지면 채점에서 제외되고, 브라우저 콘솔에 경고가 뜹니다.
 - 페이지 수와 페이지당 게시글 수는 배열 길이를 따라갑니다.
 - Day를 늘리려면 `data/day6.js`를 만들고 `index.html`에 `<script src="data/day6.js"></script>`를 추가한 뒤 `config.js`의 `totalDays`를 바꾸세요.
 
-## 채점 규칙
+## 채점 규칙 (계정 단위, 일차별)
 
 | 실제 정답 | 플레이어 판단 | 결과 |
 |---|---|---|
@@ -73,6 +100,6 @@ window.GAME_DATA.days.push({
 
 ## 스크린샷
 
-| 목록 | 결과 |
-|---|---|
-| ![](docs/screenshot-list.png) | ![](docs/screenshot-result.png) |
+| 목록 | 계정 프로필 | 결과 |
+|---|---|---|
+| ![](docs/screenshot-list.png) | ![](docs/screenshot-profile.png) | ![](docs/screenshot-result.png) |

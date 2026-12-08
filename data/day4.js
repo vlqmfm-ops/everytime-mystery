@@ -1,5 +1,5 @@
 // ===================================================================
-// Day 4 게시글 데이터
+// Day 4 데이터 (정답은 answers, 게시글은 pages)
 // 이 파일의 텍스트만 바꾸면 게임에 바로 반영됩니다. (스키마: README.md 참고)
 // ===================================================================
 window.GAME_DATA.days.push({
@@ -7,6 +7,48 @@ window.GAME_DATA.days.push({
   "dayTitle": "Day 4 부제 더미",
   "intro": "4일차 시작 시 표시되는 도입 문구 더미 텍스트",
   "dayExplanation": "4일차 전체 해설(결과 모달 상단) 더미 텍스트",
+  "answers": [
+    {
+      "accountId": "acc01",
+      "isHuman": true,
+      "explanation": "[해설] Day 4 계정01_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc02",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정02_닉네임: 괴물인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc03",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정03_닉네임: 괴물인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc04",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정04_닉네임: 괴물인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc05",
+      "isHuman": true,
+      "explanation": "[해설] Day 4 계정05_닉네임: 진짜 생존자인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc06",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정06_닉네임: 괴물인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc07",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정07_닉네임: 괴물인 근거를 여기에 작성합니다."
+    },
+    {
+      "accountId": "acc08",
+      "isHuman": false,
+      "explanation": "[해설] Day 4 계정08_닉네임: 괴물인 근거를 여기에 작성합니다."
+    }
+  ],
   "pages": [
     {
       "page": 1,
@@ -15,192 +57,190 @@ window.GAME_DATA.days.push({
           "id": "d4-p1-01",
           "title": "4일차 1페이지 게시글 1 제목 더미",
           "content": "4일차 1페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 10:58",
-          "likes": 0,
+          "authorId": "acc05",
+          "timestamp": "12/04 10:31",
+          "likes": 6,
           "comments": [
             {
               "id": "d4-p1-01-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 1페이지 게시글 1 댓글 1 더미 텍스트",
+              "content": "4일차 1페이지 게시글 1 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 11:07",
-              "likes": 1
+              "likes": 4
             },
             {
               "id": "d4-p1-01-c2",
-              "author": "익명2",
-              "content": "4일차 1페이지 게시글 1 댓글 2 더미 텍스트",
+              "authorId": "acc03",
+              "content": "4일차 1페이지 게시글 1 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/04 11:14",
-              "likes": 5
+              "likes": 4
             },
             {
               "id": "d4-p1-01-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 1페이지 게시글 1 댓글 3 더미 텍스트",
+              "authorId": null,
+              "author": "익명3",
+              "content": "4일차 1페이지 게시글 1 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/04 11:21",
               "likes": 4
             }
-          ],
-          "isHuman": true,
-          "explanation": "[해설] 4일차 게시글 1: 진짜 생존자인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p1-02",
           "title": "4일차 1페이지 게시글 2 제목 더미",
           "content": "4일차 1페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 11:54",
-          "likes": 8,
+          "authorId": "acc02",
+          "timestamp": "12/04 11:07",
+          "likes": 15,
           "comments": [
             {
               "id": "d4-p1-02-c1",
-              "author": "익명1",
-              "content": "4일차 1페이지 게시글 2 댓글 1 더미 텍스트",
+              "authorId": "acc07",
+              "content": "4일차 1페이지 게시글 2 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 12:07",
-              "likes": 5
+              "likes": 0
             },
             {
               "id": "d4-p1-02-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 1페이지 게시글 2 댓글 2 더미 텍스트",
+              "content": "4일차 1페이지 게시글 2 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 12:14",
               "likes": 0
             },
             {
               "id": "d4-p1-02-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 1페이지 게시글 2 댓글 3 더미 텍스트",
+              "authorId": null,
+              "author": "익명3",
+              "content": "4일차 1페이지 게시글 2 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/04 12:21",
-              "likes": 5
+              "likes": 3
+            },
+            {
+              "id": "d4-p1-02-c4",
+              "authorId": null,
+              "author": "익명4",
+              "content": "4일차 1페이지 게시글 2 댓글 4 더미 (익명 댓글)",
+              "timestamp": "12/04 12:28",
+              "likes": 4
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 2: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p1-03",
           "title": "4일차 1페이지 게시글 3 제목 더미",
           "content": "4일차 1페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 12:34",
-          "likes": 17,
+          "authorId": null,
+          "timestamp": "12/04 12:17",
+          "likes": 7,
           "comments": [
             {
               "id": "d4-p1-03-c1",
-              "author": "익명1",
-              "content": "4일차 1페이지 게시글 3 댓글 1 더미 텍스트",
+              "authorId": "acc08",
+              "content": "4일차 1페이지 게시글 3 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 13:07",
-              "likes": 2
+              "likes": 3
             },
             {
               "id": "d4-p1-03-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 1페이지 게시글 3 댓글 2 더미 텍스트",
+              "content": "4일차 1페이지 게시글 3 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 13:14",
-              "likes": 1
+              "likes": 3
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 3: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p1-04",
           "title": "4일차 1페이지 게시글 4 제목 더미",
           "content": "4일차 1페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 13:51",
-          "likes": 25,
+          "authorId": "acc03",
+          "timestamp": "12/04 13:08",
+          "likes": 22,
           "comments": [
             {
               "id": "d4-p1-04-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 1페이지 게시글 4 댓글 1 더미 텍스트",
+              "content": "4일차 1페이지 게시글 4 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 14:07",
-              "likes": 5
+              "likes": 3
             },
             {
               "id": "d4-p1-04-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 1페이지 게시글 4 댓글 2 더미 텍스트",
+              "content": "4일차 1페이지 게시글 4 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 14:14",
-              "likes": 1
+              "likes": 0
             },
             {
               "id": "d4-p1-04-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 1페이지 게시글 4 댓글 3 더미 텍스트",
+              "authorId": "acc01",
+              "content": "4일차 1페이지 게시글 4 댓글 3 더미 (계정 댓글)",
               "timestamp": "12/04 14:21",
-              "likes": 4
+              "likes": 2
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 4: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p1-05",
           "title": "4일차 1페이지 게시글 5 제목 더미",
           "content": "4일차 1페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 14:47",
-          "likes": 25,
+          "authorId": "acc01",
+          "timestamp": "12/04 14:46",
+          "likes": 11,
           "comments": [
             {
               "id": "d4-p1-05-c1",
-              "author": "익명1",
-              "content": "4일차 1페이지 게시글 5 댓글 1 더미 텍스트",
+              "authorId": "acc04",
+              "content": "4일차 1페이지 게시글 5 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 15:07",
-              "likes": 1
+              "likes": 0
             },
             {
               "id": "d4-p1-05-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 1페이지 게시글 5 댓글 2 더미 텍스트",
+              "content": "4일차 1페이지 게시글 5 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 15:14",
-              "likes": 3
+              "likes": 2
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 5: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p1-06",
           "title": "4일차 1페이지 게시글 6 제목 더미",
           "content": "4일차 1페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 15:50",
-          "likes": 8,
+          "authorId": null,
+          "timestamp": "12/04 15:24",
+          "likes": 20,
           "comments": [
             {
               "id": "d4-p1-06-c1",
-              "author": "익명1",
-              "content": "4일차 1페이지 게시글 6 댓글 1 더미 텍스트",
+              "authorId": "acc02",
+              "content": "4일차 1페이지 게시글 6 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 16:07",
-              "likes": 2
+              "likes": 4
             },
             {
               "id": "d4-p1-06-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 1페이지 게시글 6 댓글 2 더미 텍스트",
+              "content": "4일차 1페이지 게시글 6 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 16:14",
               "likes": 5
             },
             {
               "id": "d4-p1-06-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 1페이지 게시글 6 댓글 3 더미 텍스트",
+              "authorId": "acc07",
+              "content": "4일차 1페이지 게시글 6 댓글 3 더미 (계정 댓글)",
               "timestamp": "12/04 16:21",
               "likes": 0
-            },
-            {
-              "id": "d4-p1-06-c4",
-              "author": "익명4",
-              "content": "4일차 1페이지 게시글 6 댓글 4 더미 텍스트",
-              "timestamp": "12/04 16:28",
-              "likes": 0
             }
-          ],
-          "isHuman": true,
-          "explanation": "[해설] 4일차 게시글 6: 진짜 생존자인 근거를 여기에 작성합니다."
+          ]
         }
       ]
     },
@@ -211,192 +251,175 @@ window.GAME_DATA.days.push({
           "id": "d4-p2-01",
           "title": "4일차 2페이지 게시글 1 제목 더미",
           "content": "4일차 2페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 10:22",
-          "likes": 14,
+          "authorId": "acc03",
+          "timestamp": "12/04 10:20",
+          "likes": 19,
           "comments": [
             {
               "id": "d4-p2-01-c1",
-              "author": "익명1",
-              "content": "4일차 2페이지 게시글 1 댓글 1 더미 텍스트",
+              "authorId": "acc04",
+              "content": "4일차 2페이지 게시글 1 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 11:07",
-              "likes": 5
+              "likes": 4
             },
             {
               "id": "d4-p2-01-c2",
-              "author": "익명2",
-              "content": "4일차 2페이지 게시글 1 댓글 2 더미 텍스트",
+              "authorId": "acc03",
+              "content": "4일차 2페이지 게시글 1 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/04 11:14",
-              "likes": 4
+              "likes": 1
+            },
+            {
+              "id": "d4-p2-01-c3",
+              "authorId": null,
+              "author": "익명3",
+              "content": "4일차 2페이지 게시글 1 댓글 3 더미 (익명 댓글)",
+              "timestamp": "12/04 11:21",
+              "likes": 5
+            },
+            {
+              "id": "d4-p2-01-c4",
+              "authorId": null,
+              "author": "익명4",
+              "content": "4일차 2페이지 게시글 1 댓글 4 더미 (익명 댓글)",
+              "timestamp": "12/04 11:28",
+              "likes": 1
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 7: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p2-02",
           "title": "4일차 2페이지 게시글 2 제목 더미",
           "content": "4일차 2페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 11:06",
+          "authorId": "acc04",
+          "timestamp": "12/04 11:56",
           "likes": 7,
           "comments": [
             {
               "id": "d4-p2-02-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 2페이지 게시글 2 댓글 1 더미 텍스트",
+              "content": "4일차 2페이지 게시글 2 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 12:07",
-              "likes": 2
+              "likes": 1
             },
             {
               "id": "d4-p2-02-c2",
+              "authorId": null,
               "author": "익명2",
-              "content": "4일차 2페이지 게시글 2 댓글 2 더미 텍스트",
+              "content": "4일차 2페이지 게시글 2 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/04 12:14",
-              "likes": 0
-            },
-            {
-              "id": "d4-p2-02-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 2페이지 게시글 2 댓글 3 더미 텍스트",
-              "timestamp": "12/04 12:21",
               "likes": 1
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 8: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p2-03",
           "title": "4일차 2페이지 게시글 3 제목 더미",
           "content": "4일차 2페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 12:57",
-          "likes": 19,
+          "authorId": null,
+          "timestamp": "12/04 12:34",
+          "likes": 25,
           "comments": [
             {
               "id": "d4-p2-03-c1",
-              "author": "익명1",
-              "content": "4일차 2페이지 게시글 3 댓글 1 더미 텍스트",
+              "authorId": "acc02",
+              "content": "4일차 2페이지 게시글 3 댓글 1 더미 (계정 댓글)",
               "timestamp": "12/04 13:07",
-              "likes": 1
-            },
-            {
-              "id": "d4-p2-03-c2",
-              "author": "익명2",
-              "content": "4일차 2페이지 게시글 3 댓글 2 더미 텍스트",
-              "timestamp": "12/04 13:14",
               "likes": 3
             },
             {
-              "id": "d4-p2-03-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 2페이지 게시글 3 댓글 3 더미 텍스트",
-              "timestamp": "12/04 13:21",
-              "likes": 4
+              "id": "d4-p2-03-c2",
+              "authorId": null,
+              "author": "익명2",
+              "content": "4일차 2페이지 게시글 3 댓글 2 더미 (익명 댓글)",
+              "timestamp": "12/04 13:14",
+              "likes": 3
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 9: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p2-04",
           "title": "4일차 2페이지 게시글 4 제목 더미",
           "content": "4일차 2페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 13:53",
-          "likes": 21,
+          "authorId": "acc04",
+          "timestamp": "12/04 13:43",
+          "likes": 26,
           "comments": [
             {
               "id": "d4-p2-04-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 2페이지 게시글 4 댓글 1 더미 텍스트",
+              "content": "4일차 2페이지 게시글 4 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 14:07",
-              "likes": 5
+              "likes": 0
             },
             {
               "id": "d4-p2-04-c2",
-              "author": "익명2",
-              "content": "4일차 2페이지 게시글 4 댓글 2 더미 텍스트",
+              "authorId": "acc06",
+              "content": "4일차 2페이지 게시글 4 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/04 14:14",
               "likes": 2
             },
             {
               "id": "d4-p2-04-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 2페이지 게시글 4 댓글 3 더미 텍스트",
+              "authorId": "acc06",
+              "content": "4일차 2페이지 게시글 4 댓글 3 더미 (계정 댓글)",
               "timestamp": "12/04 14:21",
-              "likes": 5
-            },
-            {
-              "id": "d4-p2-04-c4",
-              "author": "익명4",
-              "content": "4일차 2페이지 게시글 4 댓글 4 더미 텍스트",
-              "timestamp": "12/04 14:28",
-              "likes": 0
+              "likes": 4
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 10: 괴물인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p2-05",
           "title": "4일차 2페이지 게시글 5 제목 더미",
           "content": "4일차 2페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 14:27",
-          "likes": 25,
+          "authorId": null,
+          "timestamp": "12/04 14:12",
+          "likes": 5,
           "comments": [
             {
               "id": "d4-p2-05-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 2페이지 게시글 5 댓글 1 더미 텍스트",
+              "content": "4일차 2페이지 게시글 5 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 15:07",
-              "likes": 5
+              "likes": 0
             },
             {
               "id": "d4-p2-05-c2",
-              "author": "익명2",
-              "content": "4일차 2페이지 게시글 5 댓글 2 더미 텍스트",
+              "authorId": "acc08",
+              "content": "4일차 2페이지 게시글 5 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/04 15:14",
               "likes": 1
-            },
-            {
-              "id": "d4-p2-05-c3",
-              "author": "익명(글쓴이)",
-              "content": "4일차 2페이지 게시글 5 댓글 3 더미 텍스트",
-              "timestamp": "12/04 15:21",
-              "likes": 3
-            },
-            {
-              "id": "d4-p2-05-c4",
-              "author": "익명4",
-              "content": "4일차 2페이지 게시글 5 댓글 4 더미 텍스트",
-              "timestamp": "12/04 15:28",
-              "likes": 1
             }
-          ],
-          "isHuman": true,
-          "explanation": "[해설] 4일차 게시글 11: 진짜 생존자인 근거를 여기에 작성합니다."
+          ]
         },
         {
           "id": "d4-p2-06",
           "title": "4일차 2페이지 게시글 6 제목 더미",
           "content": "4일차 2페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
-          "author": "익명",
-          "timestamp": "12/04 15:25",
-          "likes": 14,
+          "authorId": null,
+          "timestamp": "12/04 15:37",
+          "likes": 1,
           "comments": [
             {
               "id": "d4-p2-06-c1",
+              "authorId": null,
               "author": "익명1",
-              "content": "4일차 2페이지 게시글 6 댓글 1 더미 텍스트",
+              "content": "4일차 2페이지 게시글 6 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/04 16:07",
-              "likes": 5
+              "likes": 2
+            },
+            {
+              "id": "d4-p2-06-c2",
+              "authorId": null,
+              "author": "익명2",
+              "content": "4일차 2페이지 게시글 6 댓글 2 더미 (익명 댓글)",
+              "timestamp": "12/04 16:14",
+              "likes": 0
             }
-          ],
-          "isHuman": false,
-          "explanation": "[해설] 4일차 게시글 12: 괴물인 근거를 여기에 작성합니다."
+          ]
         }
       ]
     }
