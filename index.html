@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <title>에타 괴담 추리 게임 - 프로토타입</title>
+<meta name="claude:search" content="대학 커뮤니티 게시판 모양의 모바일 추리 게임 프로토타입. 괴물이 나타나 고립된 캠퍼스의 자유게시판 글과 댓글을 읽고, 어느 계정이 진짜 생존자인지 지목한 뒤 하루를 종료해 정답과 해설을 확인한다. 빨간 포인트 색의 모바일 게시판 화면, 페이지 이동, 계정 프로필, 결과 모달로 구성된 괴담 추리물.">
 <style>
   :root {
     --red: #c62917;
@@ -664,8 +665,6 @@
     back() { state.view = 'list'; state.postId = null; render(); },
     summary() { state.summaryOpen = !state.summaryOpen; render(); },
     end() {
-      const n = Object.values(state.marks).filter(v => v === 'human').length;
-      if (n === 0 && !confirm('생존자로 지목한 계정이 없습니다. 그래도 종료할까요?')) return;
       state.modal = 'result'; state.resultFilter = 'all'; state.summaryOpen = false; render();
     },
     'close-modal'() { state.modal = null; render(); },
