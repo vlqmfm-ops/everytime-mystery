@@ -90,5 +90,11 @@ window.GAME_DATA.accounts = [
     "nickname": "익명",
     "anonymous": true,
     "revealName": "익명 (그 사람의 껍질을 쓴 것)"
+  },
+  {
+    "id": "anonE",
+    "nickname": "익명",
+    "anonymous": true,
+    "revealName": "익명 E (괴상한 방법으로 살아남는 사람)"
   }
 ];
