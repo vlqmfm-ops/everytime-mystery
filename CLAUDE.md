@@ -4,6 +4,7 @@
 
 ## 반드시 먼저 읽을 것
 - 세계관: `docs/setting/world.md` (원문: `docs/setting/설정_원본.txt`, 충돌 시 원문 우선)
+  - 5장 '작중에서 정해진 사실과 떡밥'은 이미 게시판에 나온 내용이다. 이후 날짜의 글은 이와 어긋나지 않게 쓰고, 새로 확정된 사실·떡밥이 생기면 이 장에 추가한다.
 - 데이터 형식·채점 규칙: `README.md`
 - 게시판 톤·구성 참고 예시: `docs/reference/` (예시 이미지와 설명)
 - 게시글 작성 템플릿: `docs/templates/post-template.md` — 새 일차는 기획표(`docs/plan/dayN.md`) → `data/dayN.js` 순서로 작성
