@@ -19,7 +19,9 @@ data/
 docs/setting/
   설정_원본.txt          세계관 설정 원문
   world.md              세계관 설정 정리본
-  accounts.md           등장 계정 인물 설정·말버릇·정답 계획
+  계정_설정안_1.txt      등장 계정 설정 원문
+  accounts.md           등장 계정 설정 정리본
+  archive/              사용 중지된 이전 안
 docs/reference/         게시판 톤·구성 참고용 예시 이미지
 docs/templates/
   post-template.md      게시글 작성 템플릿 (기획표·게시글 카드·체크리스트)
