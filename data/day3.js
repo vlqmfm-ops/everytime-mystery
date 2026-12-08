@@ -50,7 +50,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc06",
           "timestamp": "12/03 10:43",
-          "likes": 22,
+          "likes": 14,
           "comments": [
             {
               "id": "d3-p1-01-c1",
@@ -58,7 +58,7 @@ window.GAME_DATA.days.push({
               "author": "익명1",
               "content": "3일차 1페이지 게시글 1 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/03 11:07",
-              "likes": 4
+              "likes": 3
             },
             {
               "id": "d3-p1-01-c2",
@@ -74,7 +74,7 @@ window.GAME_DATA.days.push({
               "author": "익명3",
               "content": "3일차 1페이지 게시글 1 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/03 11:21",
-              "likes": 2
+              "likes": 1
             },
             {
               "id": "d3-p1-01-c4",
@@ -92,7 +92,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc06",
           "timestamp": "12/03 11:49",
-          "likes": 26,
+          "likes": 17,
           "comments": [
             {
               "id": "d3-p1-02-c1",
@@ -100,14 +100,14 @@ window.GAME_DATA.days.push({
               "author": "익명1",
               "content": "3일차 1페이지 게시글 2 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/03 12:07",
-              "likes": 4
+              "likes": 3
             },
             {
               "id": "d3-p1-02-c2",
               "authorId": "acc03",
               "content": "3일차 1페이지 게시글 2 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/03 12:14",
-              "likes": 3
+              "likes": 2
             },
             {
               "id": "d3-p1-02-c3",
@@ -125,7 +125,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc03",
           "timestamp": "12/03 12:34",
-          "likes": 20,
+          "likes": 13,
           "comments": [
             {
               "id": "d3-p1-03-c1",
@@ -141,7 +141,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 1페이지 게시글 3 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 13:14",
-              "likes": 5
+              "likes": 3
             }
           ]
         },
@@ -151,7 +151,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc06",
           "timestamp": "12/03 13:11",
-          "likes": 22,
+          "likes": 14,
           "comments": [
             {
               "id": "d3-p1-04-c1",
@@ -167,7 +167,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 1페이지 게시글 4 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 14:14",
-              "likes": 2
+              "likes": 1
             }
           ]
         },
@@ -177,7 +177,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": null,
           "timestamp": "12/03 14:32",
-          "likes": 19,
+          "likes": 12,
           "comments": [
             {
               "id": "d3-p1-05-c1",
@@ -192,7 +192,7 @@ window.GAME_DATA.days.push({
               "authorId": "acc05",
               "content": "3일차 1페이지 게시글 5 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/03 15:14",
-              "likes": 2
+              "likes": 1
             },
             {
               "id": "d3-p1-05-c3",
@@ -200,7 +200,7 @@ window.GAME_DATA.days.push({
               "author": "익명3",
               "content": "3일차 1페이지 게시글 5 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/03 15:21",
-              "likes": 4
+              "likes": 3
             }
           ]
         },
@@ -210,7 +210,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 1페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc03",
           "timestamp": "12/03 15:24",
-          "likes": 4,
+          "likes": 3,
           "comments": [
             {
               "id": "d3-p1-06-c1",
@@ -218,7 +218,7 @@ window.GAME_DATA.days.push({
               "author": "익명1",
               "content": "3일차 1페이지 게시글 6 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/03 16:07",
-              "likes": 5
+              "likes": 3
             },
             {
               "id": "d3-p1-06-c2",
@@ -234,7 +234,7 @@ window.GAME_DATA.days.push({
               "author": "익명3",
               "content": "3일차 1페이지 게시글 6 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/03 16:21",
-              "likes": 5
+              "likes": 3
             }
           ]
         }
@@ -249,7 +249,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 1 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc04",
           "timestamp": "12/03 10:59",
-          "likes": 22,
+          "likes": 14,
           "comments": [
             {
               "id": "d3-p2-01-c1",
@@ -264,7 +264,7 @@ window.GAME_DATA.days.push({
               "authorId": "acc06",
               "content": "3일차 2페이지 게시글 1 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/03 11:14",
-              "likes": 3
+              "likes": 2
             },
             {
               "id": "d3-p2-01-c3",
@@ -279,7 +279,7 @@ window.GAME_DATA.days.push({
               "author": "익명4",
               "content": "3일차 2페이지 게시글 1 댓글 4 더미 (익명 댓글)",
               "timestamp": "12/03 11:28",
-              "likes": 5
+              "likes": 3
             }
           ]
         },
@@ -289,7 +289,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 2 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": null,
           "timestamp": "12/03 11:50",
-          "likes": 29,
+          "likes": 19,
           "comments": [
             {
               "id": "d3-p2-02-c1",
@@ -305,7 +305,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 2페이지 게시글 2 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 12:14",
-              "likes": 4
+              "likes": 3
             }
           ]
         },
@@ -315,7 +315,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 3 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc01",
           "timestamp": "12/03 12:31",
-          "likes": 29,
+          "likes": 19,
           "comments": [
             {
               "id": "d3-p2-03-c1",
@@ -331,7 +331,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 2페이지 게시글 3 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 13:14",
-              "likes": 4
+              "likes": 3
             },
             {
               "id": "d3-p2-03-c3",
@@ -339,7 +339,7 @@ window.GAME_DATA.days.push({
               "author": "익명3",
               "content": "3일차 2페이지 게시글 3 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/03 13:21",
-              "likes": 2
+              "likes": 1
             }
           ]
         },
@@ -349,7 +349,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 4 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": null,
           "timestamp": "12/03 13:50",
-          "likes": 29,
+          "likes": 19,
           "comments": [
             {
               "id": "d3-p2-04-c1",
@@ -364,7 +364,7 @@ window.GAME_DATA.days.push({
               "authorId": "acc06",
               "content": "3일차 2페이지 게시글 4 댓글 2 더미 (계정 댓글)",
               "timestamp": "12/03 14:14",
-              "likes": 5
+              "likes": 3
             }
           ]
         },
@@ -374,7 +374,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 5 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": null,
           "timestamp": "12/03 14:44",
-          "likes": 14,
+          "likes": 9,
           "comments": [
             {
               "id": "d3-p2-05-c1",
@@ -382,7 +382,7 @@ window.GAME_DATA.days.push({
               "author": "익명1",
               "content": "3일차 2페이지 게시글 5 댓글 1 더미 (익명 댓글)",
               "timestamp": "12/03 15:07",
-              "likes": 5
+              "likes": 3
             },
             {
               "id": "d3-p2-05-c2",
@@ -390,7 +390,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 2페이지 게시글 5 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 15:14",
-              "likes": 5
+              "likes": 3
             }
           ]
         },
@@ -400,7 +400,7 @@ window.GAME_DATA.days.push({
           "content": "3일차 2페이지 게시글 6 본문 더미 텍스트입니다.\n여기에 실제 괴담 게시글 본문이 들어갑니다.\n\n(본문 세 번째 줄 더미)",
           "authorId": "acc08",
           "timestamp": "12/03 15:40",
-          "likes": 5,
+          "likes": 3,
           "comments": [
             {
               "id": "d3-p2-06-c1",
@@ -416,7 +416,7 @@ window.GAME_DATA.days.push({
               "author": "익명2",
               "content": "3일차 2페이지 게시글 6 댓글 2 더미 (익명 댓글)",
               "timestamp": "12/03 16:14",
-              "likes": 3
+              "likes": 2
             },
             {
               "id": "d3-p2-06-c3",
@@ -424,7 +424,7 @@ window.GAME_DATA.days.push({
               "author": "익명3",
               "content": "3일차 2페이지 게시글 6 댓글 3 더미 (익명 댓글)",
               "timestamp": "12/03 16:21",
-              "likes": 2
+              "likes": 1
             },
             {
               "id": "d3-p2-06-c4",
@@ -432,7 +432,7 @@ window.GAME_DATA.days.push({
               "author": "익명4",
               "content": "3일차 2페이지 게시글 6 댓글 4 더미 (익명 댓글)",
               "timestamp": "12/03 16:28",
-              "likes": 4
+              "likes": 3
             }
           ]
         }
