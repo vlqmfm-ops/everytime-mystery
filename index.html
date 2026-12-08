@@ -215,6 +215,8 @@
   const getPost = id => getAllPosts().find(p => p.id === id);
   const accName = id => (ACCOUNTS[id] ? ACCOUNTS[id].nickname : id);
   const getAnswers = (d) => getDay(d).answers || [];
+  // 화면에 보이는 날짜 표기: day.date (예: "24.04.08"), 없으면 "Day N"
+  const dayLabel = (d = state.day) => { const x = getDay(d); return (x && x.date) || `Day ${d}`; };
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = document.getElementById('app');
@@ -309,8 +311,8 @@
           <div class="board">${esc(CFG.boardName)}</div>
           <div class="school">${esc(CFG.schoolName)}</div>
         </div>
-        <span class="day-badge">Day ${state.day} / ${TOTAL_DAYS}</span>
-        <button class="end-btn" data-act="end">일과 마감</button>
+        <span class="day-badge">${esc(dayLabel())}</span>
+        <button class="end-btn" data-act="end">종료</button>
       </header>`;
   }
 
@@ -334,7 +336,7 @@
         </article>`;
     }).join('');
     return `
-      ${state.page === 1 && day.intro ? `<div class="intro"><b>${esc(day.dayTitle || 'Day ' + day.day)}</b><br>${esc(day.intro)}</div>` : ''}
+      ${state.page === 1 && day.intro ? `<div class="intro"><b>${esc(day.dayTitle || dayLabel())}</b><br>${esc(day.intro)}</div>` : ''}
       ${items || '<div class="empty">게시글이 없습니다.</div>'}
       <nav class="pagination">
         <button class="page-btn" data-page="${state.page - 1}" ${state.page <= 1 ? 'disabled' : ''}>‹</button>
@@ -427,7 +429,7 @@
       const ans = past ? getAnswers(d).find(a => a.accountId === id) : null;
       body += `
         <div class="act-day">
-          ${d === state.day ? '오늘' : ''} Day ${d}
+          ${d === state.day ? '오늘 · ' : ''}${esc(dayLabel(d))}
           ${ans ? `<span class="tag ${ans.isHuman ? 'h' : 'm'}">그날 정답: ${ans.isHuman ? '인간' : '괴물'}</span>` : ''}
         </div>
         ${acts.length ? acts.map(a => actHTML(a, !past)).join('') : '<div class="act-item" style="color:var(--sub)">활동 없음</div>'}`;
@@ -457,7 +459,7 @@
       <div class="overlay">
         <div class="modal">
           <div class="modal-head">
-            <h2>Day ${state.day} 결과</h2>
+            <h2>${esc(dayLabel())} 결과</h2>
             <p>${esc(day.dayExplanation || '')}</p>
             <div class="score">
               <div><b style="color:var(--human)">${g.found}/${g.humans}</b><span>찾은 생존자 계정</span></div>
@@ -485,7 +487,7 @@
           </div>
           <div class="modal-foot">
             <button class="btn ghost" data-act="close-modal">게시판 다시 보기</button>
-            <button class="btn primary" data-act="next">${isLast ? '최종 결과 보기' : `Day ${state.day + 1}로 이동`}</button>
+            <button class="btn primary" data-act="next">${isLast ? '최종 결과 보기' : '다음 날로 이동'}</button>
           </div>
         </div>
       </div>`;
@@ -509,7 +511,7 @@
           <div class="modal-body">
             ${state.history.map(h => `
               <div class="history-row">
-                <span>Day ${h.day}</span>
+                <span>${esc(dayLabel(h.day))}</span>
                 <span>생존자 ${h.found}/${h.humans} · 오지목 ${h.wrongPicks} · 정답 ${h.correct}/${h.total}</span>
               </div>`).join('')}
           </div>
@@ -561,7 +563,7 @@
     summary() { state.summaryOpen = !state.summaryOpen; render(); },
     end() {
       const n = Object.values(state.marks).filter(v => v === 'human').length;
-      if (n === 0 && !confirm('생존자로 지목한 계정이 없습니다. 그래도 일과를 마감할까요?')) return;
+      if (n === 0 && !confirm('생존자로 지목한 계정이 없습니다. 그래도 종료할까요?')) return;
       state.modal = 'result'; state.resultFilter = 'all'; state.summaryOpen = false; render();
     },
     'close-modal'() { state.modal = null; render(); },

@@ -3,10 +3,11 @@
 // index.html 에 <script src="data/dayN.js"></script> 가 있어야 불러옵니다.
 // ===================================================================
 window.GAME_DATA.days.push({
-  day: 0,                       // 일차 번호
-  dayTitle: "",                 // 부제
-  intro: "",                    // 1페이지 상단 도입 문구
-  dayExplanation: "",           // 결과 화면 상단 해설
+  day: 0,                       // 일차 번호 (내부용, 화면에 안 보임)
+  date: "24.04.08",             // 화면에 보이는 날짜
+  dayTitle: "",                 // 비우면 안내 상자 제목에 날짜 표시
+  intro: "",                    // 1페이지 상단 안내 상자: 세계관 설명만
+  dayExplanation: "",           // 결과 화면 상단: 세계관 설명만
 
   // 그날 글·댓글을 쓴 계정 전부
   answers: [

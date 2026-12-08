@@ -4,9 +4,10 @@
 // ===================================================================
 window.GAME_DATA.days.push({
   "day": 2,
-  "dayTitle": "Day 2 부제 더미",
-  "intro": "2일차 시작 시 표시되는 도입 문구 더미 텍스트",
-  "dayExplanation": "2일차 전체 해설(결과 모달 상단) 더미 텍스트",
+  "date": "24.04.09",
+  "dayTitle": "",
+  "intro": "세계관 설명 더미 텍스트",
+  "dayExplanation": "세계관 설명 더미 텍스트 (결과 화면)",
   "answers": [
     {
       "accountId": "acc01",

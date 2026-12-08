@@ -57,9 +57,10 @@ window.GAME_DATA.accounts = [
 ```js
 window.GAME_DATA.days.push({
   day: 1,
-  dayTitle: "그날의 부제",
-  intro: "1페이지 상단 도입 문구",
-  dayExplanation: "결과 모달 상단의 그날 전체 해설",
+  date: "24.04.08",           // 화면에 보이는 날짜 (헤더·결과·프로필)
+  dayTitle: "",               // 안내 상자 제목. 비우면 날짜가 표시됨
+  intro: "1페이지 상단 안내 상자: 세계관 설명",
+  dayExplanation: "결과 화면 상단: 세계관 설명",
 
   // 그날의 정답: 채점 대상 계정 목록
   answers: [
@@ -91,6 +92,7 @@ window.GAME_DATA.days.push({
 });
 ```
 
+- 화면에는 "Day N"이나 "첫날" 같은 일차 표기 대신 `date`의 날짜만 보입니다. 하루를 끝내는 버튼은 [종료]입니다.
 - 그날 글이나 댓글을 쓴 계정은 모두 `answers`에 넣어 주세요. 빠지면 채점에서 제외되고, 브라우저 콘솔에 경고가 뜹니다.
 - 페이지 수와 페이지당 게시글 수는 배열 길이를 따라갑니다.
 - Day를 늘리려면 `data/day6.js`를 만들고 `index.html`에 `<script src="data/day6.js"></script>`를 추가한 뒤 `config.js`의 `totalDays`를 바꾸세요.
