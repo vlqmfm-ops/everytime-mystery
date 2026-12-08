@@ -19,6 +19,7 @@ data/
 docs/setting/
   설정_원본.txt          세계관 설정 원문
   world.md              세계관 설정 정리본
+docs/reference/         게시판 톤·구성 참고용 예시 이미지
 prototype/
   everytime_mystery_prototype.html   최초 시안 (게시글 단위 지목, 데이터 내장 단일 파일)
 docs/                   스크린샷
